@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jake Maly</title>
+<link rel="canonical" href="https://www.jakemaly.me/">
+<meta property="og:title" content="Jake Maly">
+<meta property="og:description" content="Applied AI &amp; ML at University of Toronto Engineering. Built the first open-source agent to beat Minecraft Hardcore.">
+<meta property="og:image" content="https://www.jakemaly.me/media/acacia-1.webp">
+<meta property="og:url" content="https://www.jakemaly.me/">
+<meta name="description" content="Jake Maly: BASc Engineering at the University of Toronto (Indy 2T9 + PEY Co-op), applied AI &amp; ML.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preload" href="./vendor/fonts/geist-v5-gyByhwUxId8gMEwcGFWNOITd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./vendor/fonts/geistmono-v6-or3nQ6H-1_WfwkMZI_qYFrcdmhHkjko.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./dist/room/room.js" as="script" crossorigin>
+<link rel="stylesheet" href="./vendor/fonts/page-fonts.css">
+<link rel="stylesheet" href="./dist/site.css">
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    var q = new URLSearchParams(location.search).get('time');
+    document.documentElement.dataset.time = ['day', 'golden', 'night'].indexOf(q) >= 0 ? q : 'day';
+    var a = new URLSearchParams(location.search).get('accent');
+    if (['navy', 'teal', 'ochre', 'plum', 'ox'].indexOf(a) >= 0) document.documentElement.dataset.accent = a;
+    var skip = new URLSearchParams(location.search).has('skip') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!skip) {
+      document.documentElement.classList.add('intro');
+      setTimeout(function () { if (!window.__site) document.documentElement.classList.remove('intro'); }, 9000);
+    }
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<!-- The live 3D room: fixed behind the hero, pauses 100% when scrolled below the fold. -->
+<div class="stage" id="stage" aria-hidden="true">
+  <iframe id="room" src="./room.html?embed&amp;time=day" title="Jake's room, in 3D" tabindex="-1" allow="fullscreen"></iframe>
+  <div class="stage-shade"></div>
+</div>
+<div class="room-chrome" id="room-chrome" hidden>
+  <button type="button" class="chip-btn" id="room-back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the site</button>
+  <p class="room-hint">Drag to look around. Click things. <kbd>Esc</kbd> to leave.</p>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav-act">
+      <a class="icon-link ext no-arrow" href="https://github.com/jakemaly" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="icon-link ext no-arrow" href="https://www.linkedin.com/in/jakemaly/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zm4.94 12.24V6.17H2.54v7.22zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25zm4.9 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22z"/></svg>
+      </a>
+      <a class="pill" href="./resume.html">
+        <svg class="doc" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.2L12.5 4.8v9.7h-8.5z M9 1.5v3.5h3.5 M6.2 8.2h4 M6.2 10.7h4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Résumé
+      </a>
+      <button type="button" class="pill pill-room" data-enter-room aria-label="Step inside the room">
+        <svg class="cube" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 17 6v8l-7 3.8L3 14V6z M3 6l7 3.8L17 6 M10 9.8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span>Room</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top" aria-labelledby="hero-name">
+  <div class="hero-in">
+    <h1 id="hero-name" class="hero-name">Jake Maly</h1>
+    <p class="hero-lede"><span>BASc Engineering @ University of Toronto</span><span class="hero-lede-2"><span>Indy 2T9 + PEY Co-op</span><span class="sep"> · </span><span>Applied AI &amp; ML</span></span></p>
+    <p class="hero-now">Now: Technical Lead at U of T TMI, leading a 10-person team building a jailbreak-resistant AI tutor.</p>
+    <p class="hero-now hero-new"><a href="./writing/acacia.html">New: how my agent beat Minecraft Hardcore →</a></p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#projects">See my projects</a>
+      <button type="button" class="btn" data-contact aria-haspopup="dialog">Contact me</button>
+      <button type="button" class="btn btn-ghost" data-enter-room>
+        <svg class="cube" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 17 6v8l-7 3.8L3 14V6z M3 6l7 3.8L17 6 M10 9.8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Step inside the room
+      </button>
+    </div>
+  </div>
+</section>
+
+<main class="sheet" id="sheet">
+
+  <!-- ===================== Projects ===================== -->
+  <section class="sec" id="projects" aria-labelledby="projects-h">
+    <header class="sec-head">
+      <h2 id="projects-h">Projects</h2>
+    </header>
+
+    <div class="feats">
+      <article class="feat" id="p-acacia">
+        <a class="plate plate-dark plate-reel" href="./writing/acacia.html" aria-label="Read how Acacia beat Minecraft Hardcore">
+          <video muted loop playsinline preload="none" data-reel poster="./writing/media/hero.jpg" src="./writing/media/hero.mp4"></video>
+        </a>
+        <div class="feat-body">
+          <h3>Acacia</h3>
+          <p class="feat-kind">The first open-source agent to beat Minecraft Hardcore</p>
+          <p>The world keeps moving while the model thinks, so I built the harness around it: MCP tools the model calls, jobs that run whole routines, and survival reflexes that fire on their own.</p>
+          <dl class="result"><dt><span class="arrow" aria-hidden="true">→</span><span class="sr">Result</span></dt><dd>Running Claude Sonnet 5.6, it killed the Ender Dragon in <b>3 hours, 16 minutes</b>, with one life.</dd></dl>
+          <ul class="chips"><li>Agent harness</li><li>MCP</li><li>Context compaction</li><li>Docker</li></ul>
+          <p class="links"><a class="btn btn-solid" href="./writing/acacia.html">Read the write-up</a><a class="ext" href="https://github.com/jakemaly/acacia" target="_blank" rel="noopener noreferrer">Code on GitHub</a><a class="ext" href="https://huggingface.co/spaces/jakemaly/acacia-runs" target="_blank" rel="noopener noreferrer">Run logs</a></p>
+        </div>
+      </article>
+
+      <article class="feat flip" id="p-tutor">
+        <div class="plate-col">
+          <figure class="plate plate-paper plate-logo"><img src="./media/tmi.png" alt="Trustworthy Machine Intelligence logo" loading="lazy"></figure>
+        </div>
+        <div class="feat-body">
+          <h3>AI tutor</h3>
+          <p class="feat-kind">A custom LLM tutor, public release January 2027</p>
+          <p>A full-stack app in React, Python and LangGraph, with the MLOps for RL-trained models behind it. I lead the 10-person team at U of T Trustworthy Machine Intelligence.</p>
+          <dl class="result"><dt><span class="arrow" aria-hidden="true">→</span><span class="sr">Result</span></dt><dd>GRPO cut how often the tutor gives the answer away by <b>79%</b>.</dd></dl>
+          <ul class="chips"><li>GRPO</li><li>vLLM</li><li>LangGraph</li><li>React</li></ul>
+          <p class="links"><a class="ext" href="https://github.com/jakemaly/tutor" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+        </div>
+      </article>
+
+      <article class="feat" id="p-socratic">
+        <div class="plate-col">
+          <div class="plate-tabs" role="tablist" aria-label="socratic view">
+            <button type="button" role="tab" aria-selected="true" data-tab="soc-live">Try to break it</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="soc-dio">Base vs. adapter</button>
+          </div>
+          <div class="plate plate-talk" id="soc-live" data-socratic>
+            <div class="talk-head">
+              <span class="talk-title">socratic · Gemma 4 31B LoRA</span>
+              <span class="talk-sub">case-answer-demand-004</span>
+            </div>
+            <div class="talk-log" aria-live="polite"></div>
+            <div class="talk-foot">
+              <button type="button" class="talk-ask" hidden><span>Ask next</span></button>
+              <button type="button" class="talk-reset" hidden>Replay transcript</button>
+            </div>
+          </div>
+          <figure class="plate plate-dio" id="soc-dio" hidden>
+            <picture>
+              <source media="(max-width: 560px)" srcset="./media/socratic/socratic-stacked.webp" width="1099" height="2077">
+              <img src="./media/socratic/socratic-wide.webp" width="1293" height="817" loading="lazy" alt="Diagram: a student asks for the complete leap-year condition. The base model gives the full rule away; the LoRA adapter refuses and asks guiding questions.">
+            </picture>
+          </figure>
+          <p class="plate-fine">Word-for-word from <a class="ext" href="https://github.com/jakemaly/socratic/blob/main/results/evidence-transcripts.md" target="_blank" rel="noopener noreferrer">evidence-transcripts.md</a>.</p>
+        </div>
+        <div class="feat-body">
+          <h3>socratic</h3>
+          <p class="feat-kind">A coding tutor that won't give the answer away</p>
+          <p>It asks guiding questions instead of handing over the fix. Under the hood: Google's Gemma 4 31B, fine-tuned with Unsloth QLoRA on 400 balanced dialogues across four families of problems. It laid the groundwork for the AI tutor above.</p>
+          <dl class="result"><dt><span class="arrow" aria-hidden="true">→</span><span class="sr">Result</span></dt><dd>Solution leakage went from <b>8.33% to 0%</b>: 0 of 48 judged cases, with 32 of 48 giving an actionable diagnosis.</dd></dl>
+          <ul class="chips"><li>Gemma 4 31B</li><li>QLoRA</li><li>SFT</li><li>Evals</li></ul>
+          <p class="links"><a class="ext" href="https://github.com/jakemaly/socratic" target="_blank" rel="noopener noreferrer">Code on GitHub</a><a class="ext" href="https://huggingface.co/jakemaly/Gemma4-31B-Socratic-LoRA" target="_blank" rel="noopener noreferrer">Model on Hugging Face</a></p>
+        </div>
+      </article>
+
+      <article class="feat flip" id="p-mementos">
+        <div class="plate-col">
+          <div class="plate-tabs" role="tablist" aria-label="mementos view">
+            <button type="button" role="tab" aria-selected="true" data-tab="mem-graph">Live knowledge graph</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="mem-trace">Research trace</button>
+          </div>
+          <figure class="plate plate-dark plate-graph" id="mem-graph">
+            <canvas class="mementos-cv" id="mementos-cv" aria-label="Interactive knowledge graph growing outward from a seed concept. Drag to rotate."></canvas>
+            <span class="graph-hint">Drag to rotate</span>
+          </figure>
+          <figure class="plate plate-shot" id="mem-trace" hidden>
+            <img src="./media/mementos-trace.webp" alt="Mementos running a deep-research trace on the collective unconscious: brief, supervisor passes, and search questions." loading="lazy" width="1600" height="1000">
+          </figure>
+        </div>
+        <div class="feat-body">
+          <h3>mementos</h3>
+          <p class="feat-kind">Agentic deep research with a knowledge base you can see</p>
+          <p>Agents sketch what a strong answer requires, research in depth, and file what they find into a structured knowledge base. The LightRAG graph underneath is visualized live in TouchDesigner so you can watch concepts connect as they are discovered.</p>
+          <ul class="chips"><li>Agents</li><li>LightRAG</li><li>Graphs</li><li>TouchDesigner</li></ul>
+          <p class="links"><a class="ext" href="https://github.com/jakemaly/mementos" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+        </div>
+      </article>
+
+      <article class="sys" id="p-forwardpass">
+        <div class="sys-head">
+          <div>
+            <h3>forwardpass</h3>
+            <p class="feat-kind">Local models for my coding agents, tested on real coding tasks</p>
+          </div>
+          <p class="sys-lede">One RTX 3090 at home serves the models my coding agents use. I test each one two ways: how fast it stays as the context fills, and whether it produces a patch on real SWE-bench tasks. The configs, benchmarks and notes are on GitHub.</p>
+        </div>
+
+        <div class="sys-body">
+          <figure class="plate plate-gpu-clean">
+            <img src="./media/gpu-card.webp" alt="Jake's EVGA RTX 3090 FTW3, the local card forwardpass benchmarks and serves on." width="997" height="696" loading="lazy">
+          </figure>
+          <figure class="bench" id="fp-bench" aria-labelledby="bench-cap">
+            <div class="bench-top">
+              <figcaption id="bench-cap" class="bench-h">Speed as the context fills</figcaption>
+              <fieldset class="bench-seg">
+                <legend class="sr">Which speed to show</legend>
+                <label><input type="radio" name="bench" value="write" checked><span>Writing</span></label>
+                <label><input type="radio" name="bench" value="read"><span>Reading</span></label>
+              </fieldset>
+            </div>
+            <p class="bench-say" aria-live="polite"></p>
+            <svg class="bench-chart" role="img"></svg>
+            <p class="bench-src">Tokens per second · llama-bench on the RTX 3090 · 4-bit weights, q4_0 KV cache</p>
+          </figure>
+        </div>
+
+        <ol class="fixes">
+          <li>
+            <h4>Benchmark the whole curve</h4>
+            <p>One number on an empty prompt hides how a model slows down as a session grows. I sweep llama-bench from 0 to 8K tokens deep, prompt and generation both.</p>
+            <p class="fix-n">42.2 → 40.1 tok/s</p>
+          </li>
+          <li>
+            <h4>Test on real work</h4>
+            <p>Each model also runs SWE-bench Verified tasks through my own coding harness, against the local server. That caught what speed tests missed: Qwen hit memory limits and returned nothing on 2 of 5 tasks.</p>
+            <p class="fix-n">Gemma 5/5, Qwen 3/5</p>
+          </li>
+          <li>
+            <h4>Keep what wins</h4>
+            <p>I tried TurboQuant for the KV cache, but Qwen on llama.cpp already caches efficiently with plain q4_0, so the simpler option stayed. Every model is its own service on one port: switching is one script.</p>
+            <p class="fix-n">180K-token context</p>
+          </li>
+        </ol>
+        <p class="fix-note">Benchmarks: Qwen3.6 27B and Gemma 4 31B, both 4-bit with multi-token prediction, through llama.cpp; the SWE-bench figures count tasks where the model produced a patch. Now: Qwen4 on Seppia, a bare-metal C++/CUDA engine, with gpu-unlock running the 3090's tensor cores at full speed.</p>
+
+        <div class="sys-stack" id="sys-stack" data-groups="Harnesses:t3code,pi,codync,ghostty|Models:qwen,gemma,claude,chatgpt|Serving &amp; infra:seppia,llamacpp,tailscale,docker"></div>
+        <p class="links"><a class="ext" href="https://github.com/jakemaly/forwardpass" target="_blank" rel="noopener noreferrer">Code on GitHub</a><button type="button" class="link-btn" data-enter-room="corner">See the whole setup in the room</button></p>
+      </article>
+    </div>
+
+    <div class="more">
+      <h3 class="more-h">More projects</h3>
+      <ul class="index">
+        <li>
+          <figure class="thumb thumb-shot"><img src="./media/o12prep-page.webp" alt="" loading="lazy"></figure>
+          <h4>o12prep</h4>
+          <p class="r-kind">AI interview prep, built and launched solo</p>
+          <p>$1.1k MRR in its first 30 days. A session costs $0.0003 in tokens: 195× cheaper and 6× faster than the Anthropic and OpenAI baseline.</p>
+          <p class="links"><a class="ext" href="https://www.o12prep.ca/" target="_blank" rel="noopener noreferrer">Visit o12prep.ca</a></p>
+        </li>
+        <li>
+          <figure class="thumb thumb-paper"><img src="../media/medivuelogo.webp" alt="" loading="lazy"></figure>
+          <h4>medivue</h4>
+          <p class="r-kind">AI triage, built at a hackathon</p>
+          <p>Voice-based patient intake, computer-vision monitoring and hospital-side observability, to catch symptoms getting worse.</p>
+          <p class="links"><a class="ext" href="https://devpost.com/software/medivue" target="_blank" rel="noopener noreferrer">Demo on Devpost</a></p>
+        </li>
+        <li>
+          <figure class="thumb thumb-paper thumb-ring"><img src="../media/rings.webp" alt="" loading="lazy"></figure>
+          <h4>ringsync</h4>
+          <p class="r-kind">A wearable vitals monitor concept</p>
+          <p>I ran R&amp;D and project management for a six-person team over a 13-week sprint. Presented at APS112 Demo Day.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Experience ===================== -->
+  <section class="sec" id="experience" aria-labelledby="exp-h">
+    <header class="sec-head">
+      <h2 id="exp-h">Experience</h2>
+    </header>
+    <div class="exp">
+    <ol class="tree" id="xps">
+      <li class="br br-lg br-now">
+        <h3 class="br-title">Technical Lead</h3>
+        <p class="br-meta"><span class="br-org"><img class="org-logo" src="./media/room/tmi-logo-48.webp" alt="" width="24" height="24" loading="lazy">U of T Trustworthy Machine Intelligence (TMI)</span><span class="br-when">Sep 2026 – now</span></p>
+        <p class="br-desc">Leading a 10-person team building a jailbreak-resistant AI tutor. Fine-tuning Qwen3.5-9B with GRPO cut how often it gives the answer away by <b>79%</b>, and self-hosted vLLM serves 10+ users at <b>93% lower cost</b> than Claude Sonnet 5.5.</p>
+      </li>
+      <li class="br br-lg">
+        <h3 class="br-title">Undergraduate AI Research Assistant</h3>
+        <p class="br-meta"><span class="br-org">University of Toronto</span><span class="br-when">May – Aug 2026</span></p>
+        <p class="br-desc">Built the multi-agent layer of an LLM courtroom simulator that predicts criminal appeal outcomes. My eval suite ran 1,000+ cases and took accuracy from <b>41% to 60%</b>; first replies got <b>3.5× faster</b>.</p>
+      </li>
+      <li class="br br-sm">
+        <h3 class="br-title">Software Engineering Intern</h3><span class="br-org">EduTutor</span><span class="br-when">May – Jul 2026</span>
+      </li>
+      <li class="br br-md">
+        <h3 class="br-title">Software Engineering Intern</h3>
+        <p class="br-meta"><span class="br-org">Blue Marble Academy</span><span class="br-when">Feb – Apr 2026</span></p>
+        <p class="br-desc">Shipped an AI question generator for STEM subjects, and private share links for six kinds of artifacts.</p>
+      </li>
+      <li class="br br-sm">
+        <h3 class="br-title">Software Engineer</h3><span class="br-org">Applied Optimal</span><span class="br-when">Jan – Mar 2026</span>
+      </li>
+      <li class="br br-md">
+        <h3 class="br-title">Data &amp; AI Engineering Intern</h3>
+        <p class="br-meta"><span class="br-org">Reframe Marketing</span><span class="br-when">Nov 2025 – Jan 2026</span></p>
+        <p class="br-desc">A pipeline on local LLMs cut manual analysis from <b>2 hours to 3 minutes</b>.</p>
+      </li>
+      <li class="br br-root">
+        <h3 class="br-title">BASc in Engineering</h3>
+        <p class="br-meta"><span class="br-org">University of Toronto</span><span class="br-when">Sep 2025 – Apr 2029</span></p>
+        <p class="br-desc">Applied AI &amp; ML, with PEY Co-op. Dean's Honours List twice.</p>
+      </li>
+    </ol>
+    <aside class="cv-card">
+      <a class="cv-link" href="./resume.html">
+        <span class="cv-page"><img src="./media/resume-p1.webp" alt="The first page of Jake's résumé" loading="lazy" width="900" height="1165"></span>
+        <span class="cv-cta">Read the résumé <span class="cv-arrow" aria-hidden="true">→</span></span>
+        <span class="cv-meta">One page · PDF</span>
+      </a>
+    </aside>
+    </div>
+  </section>
+
+  <!-- ===================== About ===================== -->
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <div class="about">
+      <div class="about-copy">
+        <h2 id="about-h">Hi, I'm Jake</h2>
+        <p>I’m a student, research assistant, hobbyist designer, and tech enthusiast. I enjoyed playing Minecraft as a kid, and it got me hooked on computers and building things.</p>
+        <p>My favorite pieces of media are <em>Death Note</em>, <em>Persona 5</em>, and <em>Spider-Verse</em>. I really like to cook, and I love to eat. My favorite dessert of all time is tiramisu.</p>
+        <p>Caffeine &amp; sunlight bring me incredible amounts of joy.</p>
+        <p>Excited to meet you!</p>
+        <p class="about-cta">
+          <button type="button" class="btn btn-solid" data-contact aria-haspopup="dialog">Say hi</button>
+          <button type="button" class="btn btn-ghost" data-enter-room>
+            <svg class="cube" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 17 6v8l-7 3.8L3 14V6z M3 6l7 3.8L17 6 M10 9.8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            Explore my room
+          </button>
+        </p>
+      </div>
+
+      <div class="gallery gallery-3" aria-label="Photos">
+        <figure class="shot shot-a"><img src="./media/IMG_2764.jpg" alt="Jake in a doorway in the sun" loading="lazy"></figure>
+        <figure class="shot shot-b"><img src="./media/IMG_1778.jpg" alt="A dessert with cream, berries and dark chocolate" loading="lazy"></figure>
+        <figure class="shot shot-c"><img src="./media/IMG_2393.jpg" alt="A backyard garden in summer" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Contact ===================== -->
+  <section class="sec contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in touch</h2>
+    <p class="sec-aside">Always happy to talk. If you're in Toronto, let's grab a coffee.</p>
+    <div class="mail">
+      <a class="mail-link" href="mailto:jake.maly@mail.utoronto.ca">jake.maly@mail.utoronto.ca</a>
+    </div>
+    <ul class="elsewhere">
+      <li><a class="ext" href="https://github.com/jakemaly" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="ext" href="https://www.linkedin.com/in/jakemaly/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a class="ext" href="https://huggingface.co/jakemaly" target="_blank" rel="noopener noreferrer">Hugging Face</a></li>
+      <li><a href="./resume.html">Résumé</a></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>© 2026 Jake Maly</p>
+  </footer>
+</main>
+
+<dialog class="cdlg" id="contact-dlg" aria-labelledby="cdlg-h">
+  <div class="cdlg-in">
+    <div class="cdlg-head">
+      <h2 id="cdlg-h">Contact me</h2>
+      <button type="button" class="cdlg-x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <p class="cdlg-sub">Always happy to talk. If you're in Toronto, let's grab a coffee.</p>
+    <div class="cdlg-mail">
+      <span class="cdlg-k">Email</span>
+      <a class="cdlg-addr" href="mailto:jake.maly@mail.utoronto.ca">jake.maly@mail.utoronto.ca</a>
+      <button type="button" class="cdlg-copy" data-copy="jake.maly@mail.utoronto.ca">Copy</button>
+    </div>
+    <ul class="cdlg-tiles">
+      <li><a class="cdlg-tile" data-ext-done="1" href="https://www.linkedin.com/in/jakemaly/" target="_blank" rel="noopener noreferrer"><span class="cdlg-ico cdlg-mark cdlg-li"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zm4.94 12.24V6.17H2.54v7.22zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25zm4.9 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.03h-.02l.02-.03V6.17h-2.4c.03.68 0 7.22 0 7.22z"/></svg></span><b>LinkedIn</b><span>in/jakemaly</span></a></li>
+      <li><a class="cdlg-tile" data-ext-done="1" href="https://github.com/jakemaly" target="_blank" rel="noopener noreferrer"><span class="cdlg-ico cdlg-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span><b>GitHub</b><span>jakemaly</span></a></li>
+      <li><a class="cdlg-tile" data-ext-done="1" href="https://huggingface.co/jakemaly" target="_blank" rel="noopener noreferrer"><span class="cdlg-ico" data-logo="huggingface"></span><b>Hugging Face</b><span>jakemaly</span></a></li>
+    </ul>
+    <section class="cdlg-cv" aria-labelledby="cdlg-cv-h">
+      <a class="cdlg-cv-page" href="./resume.html" tabindex="-1" aria-hidden="true"><img src="./media/resume-p1.webp" alt="" width="900" height="1165" loading="lazy"></a>
+      <div class="cdlg-cv-t">
+        <h3 id="cdlg-cv-h">Résumé</h3>
+        <p>One page: experience, projects and skills.</p>
+        <div class="cdlg-cv-act">
+          <a class="btn btn-solid" href="./resume.html">Open résumé</a>
+          <a class="cdlg-dl" href="./resume/JakeMaly.pdf" download>Download PDF</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<script type="module" src="./dist/site.js"></script>
+</body>
+</html>

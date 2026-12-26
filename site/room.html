@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jake Maly — Room</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preload" href="./vendor/fonts/geist-v5-gyByhwUxId8gMEwcGFWNOITd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./vendor/fonts/jetbrainsmono-v24-tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./vendor/fonts/room-fonts.css">
+<link rel="stylesheet" href="./dist/room.css">
+</head>
+<body data-time="day" data-font="geist">
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#" data-home>Jake Maly</a>
+  <nav aria-label="Primary links">
+    <a href="./resume.html">Résumé</a>
+    <a class="opt" href="https://github.com/jakemaly" target="_blank" rel="noopener">GitHub</a>
+    <a class="opt" href="https://www.linkedin.com/in/jakemaly/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:jake.maly@mail.utoronto.ca">Email</a>
+    <button class="nav-btn" id="tune-btn" type="button" aria-expanded="false" aria-controls="tune-pop">Tune</button>
+  </nav>
+</header>
+
+<section class="tune-pop" id="tune-pop" aria-label="Room settings" hidden>
+  <div class="tune-row">
+    <span class="tune-label">Type</span>
+    <div class="tune-seg" role="group" aria-label="Typeface">
+      <button type="button" data-set-font="geist" class="on">Geist</button>
+      <button type="button" data-set-font="inter">Inter</button>
+      <button type="button" data-set-font="plex">IBM Plex</button>
+      <button type="button" data-set-font="mono">JetBrains</button>
+    </div>
+  </div>
+  <div class="tune-row">
+    <span class="tune-label">Light</span>
+    <div class="tune-seg" role="group" aria-label="Time of day">
+      <button type="button" data-set-time="day" class="on">Day</button>
+      <button type="button" data-set-time="golden">Golden</button>
+      <button type="button" data-set-time="night">Night</button>
+    </div>
+  </div>
+  <div class="tune-row">
+    <span class="tune-label">Render</span>
+    <div class="tune-seg" role="group" aria-label="Render mode">
+      <button type="button" id="tune-ascii">ASCII</button>
+      <button type="button" id="tune-glitch">Glitch</button>
+      <button type="button" id="tune-replay">Replay</button>
+    </div>
+  </div>
+  <div class="tune-row">
+    <span class="tune-label">Export ASCII</span>
+    <div class="tune-links">
+      <button type="button" data-export="txt">export .txt</button>
+      <button type="button" data-export="svg">export .svg</button>
+      <button type="button" data-export="png">export .png</button>
+    </div>
+  </div>
+</section>
+
+<main class="glance" aria-label="Introduction">
+  <h1>Jake Maly</h1>
+  <p class="line">Applied AI &amp; ML at University of Toronto Engineering (Indy 2T9 + PEY)</p>
+  <p class="now">Right now: <b>Technical Lead, U of T Trustworthy Machine Intelligence</b></p>
+  <p class="now">Working on: <b>AI agents · RL · software engineering</b></p>
+  <div class="cta">
+    <button class="btn solid" id="tour" type="button">Show me around</button>
+    <a class="btn" href="./resume.html">Résumé</a>
+  </div>
+  <div class="things" id="things" aria-label="Explore room objects"></div>
+  <div class="ascii-bar" id="ascii-bar" aria-label="ASCII export actions">
+    <button type="button" data-export="txt">export .txt</button>
+    <span aria-hidden="true">·</span>
+    <button type="button" data-export="svg">export .svg</button>
+    <span aria-hidden="true">·</span>
+    <button type="button" data-export="png">export .png</button>
+    <span aria-hidden="true">·</span>
+    <button type="button" id="ascii-exit">back to colour</button>
+  </div>
+</main>
+
+<nav class="orbit-bar" id="orbit-bar" aria-label="Room camera controls">
+  <span class="orbit-hint">drag to orbit</span>
+  <span class="sep orbit-hint" aria-hidden="true">·</span>
+  <button type="button" class="orbit-icon" data-orbit-step="-45" aria-label="Rotate room left" title="Rotate left (Q / ←)">⟲</button>
+  <button type="button" data-view="overview" class="on">overview</button>
+  <span class="sep" aria-hidden="true">·</span>
+  <button type="button" data-view="corner">tech corner</button>
+  <span class="sep" aria-hidden="true">·</span>
+  <button type="button" data-view="bed">bed</button>
+  <span class="sep" aria-hidden="true">·</span>
+  <button type="button" data-view="closet">closet</button>
+  <button type="button" class="orbit-icon" data-orbit-step="45" aria-label="Rotate room right" title="Rotate right (E / →)">⟳</button>
+  <span class="sep zoom-ctl" aria-hidden="true">·</span>
+  <button type="button" class="orbit-icon zoom-ctl" data-zoom-step="1.18" aria-label="Zoom in" title="Zoom in (+)">+</button>
+  <button type="button" class="orbit-icon zoom-ctl" data-zoom-step="0.847" aria-label="Zoom out" title="Zoom out (−)">−</button>
+</nav>
+<div id="tip" role="status" aria-live="polite"></div>
+
+<aside class="panel" id="panel" aria-label="Details" aria-hidden="true">
+  <header>
+    <span class="kicker" id="pk"></span>
+    <button class="x" id="close" type="button" aria-label="Close panel">×</button>
+  </header>
+  <div class="body" id="pbody"></div>
+  <div class="foot" id="pfoot">
+    <button id="prev" type="button">← Back</button>
+    <span class="step" id="pstep"></span>
+    <button id="next" type="button">Next →</button>
+  </div>
+</aside>
+
+<script type="module" src="./dist/room/room.js"></script>
+</body>
+</html>
