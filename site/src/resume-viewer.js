@@ -36,7 +36,7 @@ function build() {
   dlg.setAttribute('aria-labelledby', 'rv-title');
   dlg.innerHTML = `
     <div class="rv-bar">
-      <div class="rv-title"><b id="rv-title">Résumé</b><span>${UPDATED}, one page</span></div>
+      <div class="rv-title"><b id="rv-title">Résumé</b><span>${UPDATED}</span></div>
       <div class="rv-zoom" role="group" aria-label="Zoom">
         <button type="button" data-rv="out" aria-label="Zoom out" title="Zoom out (−)">${ICON.minus}</button>
         <button type="button" data-rv="fit" class="rv-pct" aria-label="Fit to the window" title="Fit to the window (0)">Fit</button>

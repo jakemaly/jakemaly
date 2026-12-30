@@ -17,7 +17,9 @@ function cards(root) {
     const anchor = trigger;
     const r = anchor.getBoundingClientRect(), o = root.getBoundingClientRect();
     const below = r.top - card.offsetHeight - 80 < 0;
-    card.style.left = `${Math.max(0, Math.min(o.width - card.offsetWidth, r.left - o.left + r.width / 2 - card.offsetWidth / 2))}px`;
+    /* keys can sit left of the section, in the margin column */
+    const min = Math.min(0, anchor.parentElement.getBoundingClientRect().left - o.left);
+    card.style.left = `${Math.max(min, Math.min(o.width - card.offsetWidth, r.left - o.left + r.width / 2 - card.offsetWidth / 2))}px`;
     card.style.top = `${below ? r.bottom - o.top + 8 : r.top - o.top - card.offsetHeight - 8}px`;
   }
   const leave = () => { if (!pinned) timer = setTimeout(close, 180); };
