@@ -166,8 +166,8 @@ html{background:#fff}
 .chip small{font-size:11px;color:var(--ink3)}
 /* marks drawn light sit on their own dark square */
 .chip > svg[data-dark]{width:18px;height:18px;padding:2px;border-radius:4px;background:#1d1f24;color:#fff}
-.duo{display:flex;flex-wrap:wrap;align-items:center;gap:28px 64px;margin-top:32px}
-.gh{margin:0;flex:1 1 100%;min-width:0}
+.stack > .fpm,.stack > .bench{margin-top:28px}
+.gh{margin:32px 0 0;min-width:0}
 .gh > svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--f);margin-top:6px}
 .gh svg text{font-size:11px;fill:var(--ink3)}
 .gh figcaption{margin-top:8px;font-size:12px;color:var(--ink3)}
@@ -196,7 +196,7 @@ html .stack .fpm h3{margin:0;font-size:15px;font-weight:500;letter-spacing:0;lin
 /* whose tutor it is, at the head of its screen */
 .app .app-tmi{flex:none;align-self:flex-start;width:72px;height:72px;margin:-14px 0 4px -18px}
 /* DeepSWE comparison under the graph and card */
-.bench{flex:1 1 100%;margin:0}
+.bench{margin:0}
 .bench figcaption{margin-bottom:8px;font-size:13px;font-weight:500}
 .bench table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--ink3)}
 .bench th{width:132px;padding:0 10px 0 0;font-weight:400;text-align:left;white-space:nowrap}
@@ -210,22 +210,21 @@ html .stack .fpm h3{margin:0;font-size:15px;font-weight:500;letter-spacing:0;lin
 .tmi{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .cdlg-hint{display:inline-block;margin-top:2px;font-size:14px;font-weight:500;color:var(--ox)}
 /* wide screens: the tabs sit under the heading in the left column, a few to a row */
-/* tech stack tabs live under the heading, in the left column */
+/* Wide screens: tech stack is two columns on the page grid.
+   Tabs | intro and graph, then GPU | DeepSWE ranking, each row level top and bottom. */
 @media(min-width:900px){
-  /* a wider left column, so two tabs fit and stay well clear of the text */
   .sheet{--label:256px}
-  .sheet > #stack > .sec-head{position:static}
-  #stack .keys{position:absolute;top:42px;right:calc(100% + 56px);width:calc(var(--label) + var(--gap) - 56px);gap:7px 5px}
-  #stack .keys .chip{flex:1 0 auto;justify-content:center;gap:4px;height:26px;padding:0 5px;font-size:11px}
+  .sheet > #stack > .sec-head{position:static;grid-row:2}
+  .sheet > #stack > .stack{grid-column:1 / span 2;grid-row:2;display:grid;grid-template-columns:calc(var(--label) + var(--gap) - 56px) minmax(0,1fr);column-gap:56px;align-content:start}
+  .stack > .keys{grid-column:1;grid-row:1 / span 2;margin-top:42px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:6px}
+  #stack .keys .chip{justify-content:center;gap:4px;height:auto;min-height:24px;padding:0 3px;font-size:11px}
   #stack .keys .chip > svg,#stack .keys .chip > img{width:13px;height:13px;margin:0;border-radius:3px}
   #stack .keys .chip > svg[data-dark]{width:14px;height:14px;padding:1.5px}
   #stack .keys .chip small{font-size:9.5px}
-  #stack .keys .chip:nth-child(n+17){flex:1 0 calc(50% - 3px)}
+  .stack > .write{grid-column:2;grid-row:1}
+  .stack > .gh{grid-column:2;grid-row:2}
+  .stack > .fpm{grid-column:1;grid-row:3;flex-direction:column;align-items:flex-start;gap:8px;margin-top:56px}
+  .stack > .bench{grid-column:2;grid-row:3;display:flex;flex-direction:column;margin-top:56px}
+  .stack > .bench table{flex:1}
 }
 @media(min-width:900px) and (max-width:1279px){.sheet{--margin:40px}}
-/* the GPU and its numbers sit beside the DeepSWE ranking */
-@media(min-width:900px){
-  .duo > .fpm{flex:0 0 192px;flex-direction:column;align-items:flex-start;gap:8px}
-  .duo{column-gap:28px}
-  .duo > .bench{flex:1 1 220px;min-width:0}
-}
