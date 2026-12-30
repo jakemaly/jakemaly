@@ -156,7 +156,7 @@ html{background:#fff}
 
 /* ---- current tech stack: your words, every tool in one block, the graph ---- */
 .stack{position:relative;min-width:0}
-@media(min-width:801px){.sheet > #stack > .stack{grid-column:2 / -1}}
+/* the stack keeps to the same column as the intro */
 .write{margin:0 0 18px;font-size:15px;line-height:1.6;color:var(--ink2)}
 .keys{display:flex;flex-wrap:wrap;gap:9px 8px}
 .stack .chip{display:flex;align-items:center;gap:6px;width:auto;height:30px;min-width:0;min-height:0;padding:0 9px 0 8px;font-size:12.5px;font-weight:400;white-space:nowrap}
@@ -167,7 +167,7 @@ html{background:#fff}
 /* marks drawn light sit on their own dark square */
 .chip > svg[data-dark]{width:18px;height:18px;padding:2px;border-radius:4px;background:#1d1f24;color:#fff}
 .duo{display:flex;flex-wrap:wrap;align-items:center;gap:28px 64px;margin-top:32px}
-.gh{margin:0;flex:1 1 340px;min-width:0;max-width:448px}
+.gh{margin:0;flex:1 1 100%;min-width:0}
 .gh > svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--f);margin-top:6px}
 .gh svg text{font-size:11px;fill:var(--ink3)}
 .gh figcaption{margin-top:8px;font-size:12px;color:var(--ink3)}
@@ -196,7 +196,7 @@ html .stack .fpm h3{margin:0;font-size:15px;font-weight:500;letter-spacing:0;lin
 /* whose tutor it is, at the head of its screen */
 .app .app-tmi{flex:none;align-self:flex-start;width:72px;height:72px;margin:-14px 0 4px -18px}
 /* DeepSWE comparison under the graph and card */
-.bench{flex:1 1 100%;max-width:520px;margin:0}
+.bench{flex:1 1 100%;margin:0}
 .bench figcaption{margin-bottom:8px;font-size:13px;font-weight:500}
 .bench table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--ink3)}
 .bench th{width:132px;padding:0 10px 0 0;font-weight:400;text-align:left;white-space:nowrap}
