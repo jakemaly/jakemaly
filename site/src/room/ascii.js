@@ -137,6 +137,7 @@ export class AsciiRenderer {
       fade = 1,
       shudder = 0,
       seed = 1,
+      ink = false, // the page's own colours: grey type on white, denser where the room is darker
     } = opts;
 
     const W = this.canvas.width / this.dpr;
@@ -159,7 +160,7 @@ export class AsciiRenderer {
 
     const ctx = this.ctx;
     if (fillBg) {
-      ctx.fillStyle = invert ? '#ece6da' : bg;
+      ctx.fillStyle = ink ? '#fff' : invert ? '#ece6da' : bg;
       ctx.fillRect(0, 0, W, H);
     } else {
       ctx.clearRect(0, 0, W, H);
@@ -175,7 +176,7 @@ export class AsciiRenderer {
       for (let x = 0; x < cols; x++) {
         const idx = (y * cols + x) * 4;
         const a = data[idx + 3];
-        if (a < alphaThreshold) {
+        if (a < (ink ? 70 : alphaThreshold)) {
           cells[y * cols + x] = null;
           continue;
         }
@@ -185,9 +186,10 @@ export class AsciiRenderer {
         const luma = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
         // S-curve contrast stretch so walls, bed folds, desk edges & leaves carve crisp distinct glyphs
         const cLuma = Math.min(1, Math.max(0, (luma - 0.08) * 1.22));
-        const v = Math.pow(cLuma, 1.05);
+        const v = ink ? 1 - cLuma * 0.85 : Math.pow(cLuma, 1.05);
         const gi = Math.max(1, Math.min(RAMP.length - 1, Math.round(0.6 + v * (RAMP.length - 1.6))));
-        const hex = this.quantizeColor(r, g, b, invert);
+        const grey = Math.round((17 + cLuma * 153) / 17) * 17;
+        const hex = ink ? toHex(grey, grey, grey) : this.quantizeColor(r, g, b, invert);
         const strip = this.getAtlasStrip(metrics, hex);
 
         ctx.drawImage(

@@ -277,9 +277,9 @@ export function buildPhoneStand() {
 export function buildChair() {
   const g = new THREE.Group();
   g.name = 'chair';
-  const frame = Std(0x2c2e33, { roughness: 0.45, metalness: 0.35 });
-  const fabric = Std(0xd8d1c4, { roughness: 0.95 });
-  const meshMat = Std(0xcdc5b6, { roughness: 0.92 });
+  const frame = Std(0x17181a, { roughness: 0.45, metalness: 0.35 });
+  const fabric = Std(0x141517, { roughness: 0.95 });
+  const meshMat = Std(0x0e0f11, { roughness: 0.92 });
   // base
   for (let i = 0; i < 5; i++) {
     const a = (i / 5) * Math.PI * 2 + 0.3;

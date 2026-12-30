@@ -388,3 +388,6 @@ code.bold{font-weight:700}
 
 .post p b.k.prim,.post p b.k.reflex{position:relative;display:inline-block;margin:0 2px;padding:3px 9px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:9px;font:500 14px/1.25 var(--fm);vertical-align:1px}
 .post p b.k.reflex{background:#ffd75e}
+
+/* same white and blue as the home page */
+:root{--sheet:#fff;--card:#fff;--surface:#f4f4f4;--ink:#111;--ink2:#333;--ink3:#737373;--line:#dcdcdc;--line2:#eee;--ox:#2443d6;--ox-bg:#eef1ff;--ox-bd:#9aa8ec}

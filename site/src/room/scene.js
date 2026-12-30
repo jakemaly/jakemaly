@@ -8,19 +8,19 @@ import { paintWallpaper, loadWallpaper } from './elcap.js?v=14';
 import {
   makeDuvet, makeDuvetTextures, makeLinenBump, makeKnitTextures, makePillowGeometry, makeRugTexture, makeFringeTexture,
   paintPoster, buildYoshi, buildCreeper, buildBook, buildPlant, buildBlinds,
-  buildCandle, buildGlobeLamp, buildBookStack,
+  buildCandle, buildBookStack,
   buildXM4, buildCalculator, buildEngPad, buildPencil, buildToike, buildHuntMag,
 } from './props.js';
 import {
-  buildHardhat, buildSkuleBottle, buildHandbook, buildEightBall, buildSwitch, buildQuestionBlock,
-  buildCallingCard, buildPickaxe, buildAlbumFrame, buildSticker,
+  buildHardhat, buildHandbook, buildEightBall, buildSwitch, 
+  buildCallingCard, buildAlbumFrame, buildSticker,
 } from './keepsakes.js?v=15';
 import {
   buildDuckyTKL, buildModelO, buildMonitor, buildLightBar, lightPoolTexture, buildPhoneStand,
-  buildChair, buildPaste, drawPopPoster, buildShelf, buildPothos,
+  buildChair, buildPaste, drawPopPoster, buildShelf, 
 } from './corner.js?v=4';
 import {
-  paintNeuralNet, paintTraining, drawLorenz, makeWhiteRug, buildTableLamp, buildPCTower,
+  paintNeuralNet, paintTraining, drawConformal, makeWhiteRug, buildTableLamp, buildPCTower,
   buildSucculent, buildPenCup, buildCoaster, softGlowTexture, buildSteam,
 } from './den.js?v=2';
 import { createInspector } from './inspect.js?v=1';
@@ -175,19 +175,19 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
 
   /* ---------------- Procedural Textures (fast, lightweight) ---------------- */
   const planksTex = canvasTex(512, 512, (ctx, w, h) => {
-    const cols = 12;
+    const cols = 20;
     const cw = w / cols;
     for (let c = 0; c < cols; c++) {
       let py = -((c * 75) % 130);
       while (py < h) {
-        const len = 125 + ((c * 39 + py * 11) % 105);
+        const len = 105 + ((c * 39 + py * 11) % 90);
         const v = (c * 29 + py * 7) % 16;
-        ctx.fillStyle = `hsl(${23 + v * 0.35}, ${25 + v * 0.35}%, ${37 - v * 0.5}%)`;
+        ctx.fillStyle = `hsl(${23 + v * 0.35}, ${25 + v * 0.35}%, ${27 - v * 0.4}%)`;
         ctx.fillRect(c * cw, py, cw, len);
-        for (let k = 0; k < 6; k++) {
+        for (let k = 0; k < 4; k++) {
           ctx.strokeStyle = `rgba(40,22,10,${0.06 + (k % 3) * 0.03})`;
           ctx.beginPath();
-          const xx = c * cw + 6 + (k * cw) / 6;
+          const xx = c * cw + 4 + (k * cw) / 4;
           ctx.moveTo(xx, py);
           ctx.bezierCurveTo(xx + 2.5, py + len * 0.35, xx - 2.5, py + len * 0.7, xx + 1, py + len);
           ctx.stroke();
@@ -204,7 +204,7 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
   planksTex.repeat.set(1.15, 1.8); // 1.65 over the old 5.12 m, stretched to keep the boards the same size
 
   const plasterTex = canvasTex(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#f2eadc';
+    ctx.fillStyle = '#c4c5c6';
     ctx.fillRect(0, 0, w, h);
     const id = ctx.getImageData(0, 0, w, h);
     for (let i = 0; i < id.data.length; i += 4) {
@@ -236,29 +236,7 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     }
   });
 
-  const grassTopTex = canvasTex(64, 64, (ctx) => {
-    const pal = ['#5f9540', '#6ca44a', '#538637', '#78af52'];
-    for (let y = 0; y < 8; y++) {
-      for (let x = 0; x < 8; x++) {
-        ctx.fillStyle = pal[(x * 7 + y * 13) % pal.length];
-        ctx.fillRect(x * 8, y * 8, 8, 8);
-      }
-    }
-  });
-  grassTopTex.magFilter = THREE.NearestFilter;
 
-  const grassSideTex = canvasTex(64, 64, (ctx) => {
-    const dirt = ['#7b593c', '#6e4e34', '#866344', '#63462e'];
-    const green = ['#5f9540', '#6ca44a', '#538637'];
-    for (let y = 0; y < 8; y++) {
-      for (let x = 0; x < 8; x++) {
-        const edge = y < 2 || (y === 2 && (x * 5 + 3) % 3 === 0);
-        ctx.fillStyle = edge ? green[(x + y) % green.length] : dirt[(x * 11 + y * 7) % dirt.length];
-        ctx.fillRect(x * 8, y * 8, 8, 8);
-      }
-    }
-  });
-  grassSideTex.magFilter = THREE.NearestFilter;
 
   // Soft maquette floor contact shadow (pure radial falloff — NO grass, NO path!)
   const shadowTex = canvasTex(256, 256, (ctx, w, h) => {
@@ -359,7 +337,7 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     floor: M(0xffffff, { map: planksTex, roughness: 0.56 }),
     slabEdge: M(0x7e5f45, { roughness: 0.78 }),
     wall: M(0xffffff, { map: plasterTex, roughness: 0.94 }),
-    wallCut: M(0xe6dccb, { roughness: 0.92 }),
+    wallCut: M(0xb8b9ba, { roughness: 0.92 }),
     trim: M(0xf8f3ea, { roughness: 0.72 }),
     closet: M(0xf2ebe0, { roughness: 0.76 }),
     brass: M(0xc59f5c, { roughness: 0.35, metalness: 0.65 }),
@@ -741,41 +719,6 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
   southSkyPlane.position.set(-1.86, (BAY.y0 + BAY.y1) / 2 - CURB, BAY.z1 + 0.09);
   win.add(southSkyPlane);
 
-  /* ---------------- Fairy lights along the bay's header: a warm string, swagged between hooks ---------------- */
-  const fairyMat = new THREE.MeshBasicMaterial({ color: 0xf2e6cf, toneMapped: false });
-  {
-    const hooks = [
-      [BAY.xOut + 0.07, BAY.z0 + 0.06], [BAY.xOut + 0.07, -0.46], [BAY.xOut + 0.07, 0.31], [BAY.xOut + 0.07, BAY.z1 - 0.06],
-    ];
-    const yTop = BAY.y1 - CURB - 0.035;
-    const pts = [];
-    for (let h = 0; h < hooks.length - 1; h++) {
-      const [x, za] = hooks[h];
-      const zb = hooks[h + 1][1];
-      for (let i = 0; i < 24; i++) {
-        const u = i / 24;
-        pts.push(new THREE.Vector3(x, yTop - Math.sin(u * Math.PI) * 0.075, za + (zb - za) * u));
-      }
-    }
-    pts.push(new THREE.Vector3(hooks[3][0], yTop, hooks[3][1]));
-    const curve = new THREE.CatmullRomCurve3(pts);
-    const wire = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.0018, 4, false), M(0x3b3a36, { roughness: 0.6 }));
-    wire.userData.noPick = true;
-    wire.castShadow = false;
-    win.add(wire);
-    const N = 46;
-    const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0085, 8, 6), fairyMat, N);
-    const m4 = new THREE.Matrix4();
-    for (let i = 0; i < N; i++) {
-      const p = curve.getPointAt((i + 0.5) / N);
-      m4.makeTranslation(p.x + 0.004, p.y - 0.009, p.z);
-      bulbs.setMatrixAt(i, m4);
-    }
-    bulbs.userData.noPick = true;
-    bulbs.castShadow = false;
-    win.add(bulbs);
-  }
-
   // (No trees outside: just sky through the bay.)
   const foliage = { group: new THREE.Group(), update() {} };
 
@@ -903,11 +846,6 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     flat.rotation.y = Math.PI / 2 + 0.05;
     shelves.add(flat);
   }
-  const qblock = onShelf('qblock', buildQuestionBlock(0.12), SH.highY + 0.052, -0.4, 1.35, 0.1);
-  {
-    const pothos = buildPothos(11);
-    onShelf('pothos', pothos, SH.highY, -0.08, 1.38);
-  }
   // low shelf: the Switch on its kickstand, the 8 ball on a ring in front of it
   const nswitch = (() => {
     const g = new THREE.Group();
@@ -963,49 +901,18 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
   // the hardhat sits on the papers, peak toward the room and the desk
   const hardhatG = onDresser('hardhat', buildHardhat(), 1.22, -0.76, -0.55);
   hardhatG.position.y += 0.011;
-  const bottleG = onDresser('bottle', buildSkuleBottle(), 1.36, -0.56, 0.5);
 
   /* ---------------- Keepsakes: TrackOne 8 ball, a Switch, a ? block, Persona 5 calling cards, a diamond pickaxe ---------------- */
-  // a diamond pickaxe hung on the west wall, south of the bay
-  const pickaxe = group('pickaxe', wallWest);
-  {
-    const pk = buildPickaxe(0.021);
-    pk.position.set(-1.448, 1.36 - CURB, 1.42);
-    pk.rotation.set(0, Math.PI / 2, 0);
-    pickaxe.add(pk);
-  }
-
-  /* ---------------- Bay window sill: plants, a candle, books, a globe lamp ---------------- */
+  /* ---------------- Bay window sill: a few books ---------------- */
   const sill = group('sill', wallWest);
   const sillY = BAY.y0 - CURB + 0.035;
   const sillX = -2.185;
-  const globeLamp = buildGlobeLamp();
-  globeLamp.position.set(sillX, sillY, -0.98);
-  sill.add(globeLamp);
   {
-    const p1 = buildPlant({ potR: 0.05, potH: 0.08, potColor: 0xe6e0d4, leaves: 9, leafLen: 0.1, leafWid: 0.035, height: 0.12, seed: 3 });
-    p1.position.set(sillX, sillY, -0.6);
-    sill.add(p1);
-    const c1 = buildCandle();
-    c1.position.set(sillX + 0.01, sillY, -0.34);
-    sill.add(c1);
     const bs = buildBookStack([0x8a3b2c, 0xd9cdb3, 0x2d3d52]);
     bs.position.set(sillX, sillY, 0.18);
     bs.rotation.y = Math.PI / 2;
     sill.add(bs);
-    const p2 = buildPlant({ potR: 0.045, potH: 0.07, potColor: 0x2b2b2d, leaves: 8, leafLen: 0.09, leafWid: 0.04, height: 0.1, seed: 8, variegated: false });
-    p2.position.set(sillX, sillY, 0.52);
-    sill.add(p2);
-    const p3 = buildPlant({ potR: 0.045, potH: 0.07, potColor: 0x2b2b2d, leaves: 7, leafLen: 0.085, leafWid: 0.04, height: 0.09, seed: 15, variegated: false });
-    p3.position.set(sillX, sillY, 0.66);
-    sill.add(p3);
-    const c2 = buildCandle();
-    c2.scale.set(0.8, 1.4, 0.8);
-    c2.position.set(sillX + 0.01, sillY, 0.86);
-    sill.add(c2);
   }
-  const sillFlames = [];
-  sill.traverse((o) => { if (o.userData.flame) sillFlames.push(o.userData.flame); });
 
   // Persona 5 calling card propped against the bay glass, on the sill
   const sillCard = group('callingcard', wallWest);
@@ -1018,16 +925,6 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     lean.add(card);
     sillCard.add(lean);
   }
-
-  // a big leafy plant in a terracotta pot, in the gap between the dresser and the desk
-  const cornerPlant = buildPlant({ potR: 0.12, potH: 0.26, potColor: 0xb8673f, leaves: 16, leafLen: 0.28, leafWid: 0.1, height: 0.72, seed: 33, variegated: false });
-  cornerPlant.position.set(1.3, 0, 0.5);
-  scene.add(cornerPlant);
-
-  // Tall plant on the floor between the bed and the corner
-  const floorPlant = buildPlant({ potR: 0.13, potH: 0.27, potColor: 0xd8d0c2, leaves: 16, leafLen: 0.27, leafWid: 0.095, height: 0.62, seed: 21 });
-  floorPlant.position.set(-1.2, 0, 1.47);
-  scene.add(floorPlant);
 
   /* ---------------- Closet: against the west wall north of the bed, doors facing east ---------------- */
   const CL = { x: -1.15, z: -1.845, w: 1.15, d: 0.62 };
@@ -1101,7 +998,7 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
   });
   const lorenz = group('lorenz', wallEast);
   {
-    const p = buildPaste({ draw: drawLorenz, w: 0.44, h: 0.62, seed: 23 });
+    const p = buildPaste({ draw: drawConformal, w: 0.44, h: 0.62, seed: 23 });
     p.position.set(1.455, 1.9 - CURB, 2.4);
     p.rotation.set(0, -Math.PI / 2, 0.02);
     lorenz.add(p);
@@ -1191,21 +1088,9 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
   yoshi.rotation.y = -0.7;
   shelf.add(yoshi);
 
-  // Minecraft: the grass block against the wall, the creeper standing at its corner
+  // Minecraft: the creeper
   const mcBlock = group('minecraft', shelf);
   {
-    const topMat = M(0xffffff, { map: grassTopTex, roughness: 0.88 });
-    const sideMat = M(0xffffff, { map: grassSideTex, roughness: 0.88 });
-    const dirtMat = M(0x6f4f34, { roughness: 0.92 });
-    const cube = new THREE.Mesh(
-      new THREE.BoxGeometry(0.16, 0.16, 0.16),
-      [sideMat, sideMat, topMat, dirtMat, sideMat, sideMat]
-    );
-    cube.position.set(1.32, 0.913, -0.1);
-    cube.rotation.y = 0.22;
-    cube.castShadow = true;
-    cube.receiveShadow = true;
-    mcBlock.add(cube);
     const creeper = buildCreeper();
     creeper.position.set(1.16, 0.833, -0.06);
     creeper.rotation.y = -1.1;
@@ -1340,39 +1225,6 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
   const steam = buildSteam(4);
   steam.g.position.set(MUG.x, DESK_Y + 0.1, MUG.z);
   scene.add(steam.g);
-
-  // the study pile, squared up at the desk's front-left: engineering pad, pencil, fx-991CW beside it
-  const study = group('study', desk);
-  {
-    const pad = buildEngPad();
-    pad.position.set(0.84, DESK_Y, 0.9);
-    pad.rotation.y = -Math.PI / 2 + 0.08;
-    study.add(pad);
-    const pencil = buildPencil();
-    pencil.position.set(0.8, DESK_Y + 0.011, 0.86);
-    pencil.rotation.y = 0.5;
-    study.add(pencil);
-  }
-  const calcG = group('calc', desk);
-  {
-    const calc = buildCalculator();
-    calc.position.set(0.86, DESK_Y + 0.011, 1.12);
-    calc.rotation.y = -Math.PI / 2 + 0.16;
-    calcG.add(calc);
-  }
-  // the back corners: a pen cup on the left, a succulent on the right
-  {
-    const pc = buildPenCup();
-    pc.position.set(1.36, DESK_Y, 0.74);
-    desk.add(pc);
-    const bs = buildBookStack([0x3d5a6c, 0xd9cdb3, 0xa7553f]);
-    bs.position.set(1.33, DESK_Y, 2.55);
-    bs.rotation.y = Math.PI / 2 + 0.12;
-    desk.add(bs);
-    const su = buildSucculent(4);
-    su.position.set(1.33, DESK_Y + 0.078, 2.55);
-    desk.add(su);
-  }
 
   /* ---------------- Logo atlas: every stack tile + shelf label, rasterized once ---------------- */
   const ATLAS = document.createElement('canvas');
@@ -1802,14 +1654,15 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     server.add(tmi);
   }
 
-  /* ---------------- White pile rug with faded grey markings, half under the bed ---------------- */
-  const RUG = { x: -0.66, z: 0.12, w: 1.7, l: 2.45 };
+  /* ---------------- White pile rug with faded grey markings, half under the bed, out to the dresser ---------------- */
+  // the east edge runs under the dresser's front legs
+  const RUG = { x: -0.245, z: 0.12, w: 2.53, l: 2.45 };
   {
     const rt = makeWhiteRug(RUG.w, RUG.l);
     // fabric, not stone: fully rough, a soft sheen at grazing angles, deep tufted bump
     const top = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff, map: rt.map, bumpMap: rt.bump, bumpScale: 2.2, roughness: 1, metalness: 0,
-      sheen: 1, sheenColor: new THREE.Color(0xffffff), sheenRoughness: 0.75,
+      color: 0xffffff, map: rt.map, bumpMap: rt.bump, bumpScale: 1.4, roughness: 1, metalness: 0,
+      sheen: 0.35, sheenColor: new THREE.Color(0xffffff), sheenRoughness: 0.75,
     });
     // a thick, soft-edged slab: the rounded sides read as pile, not a hard tile
     const rug = new THREE.Mesh(new RoundedBoxGeometry(RUG.w, 0.026, RUG.l, 3, 0.012), top);
@@ -1899,14 +1752,10 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
   const lampLight = new THREE.PointLight(0xffe2bd, 0.0, 2.4, 1.5);
   lampLight.position.set(1.12, 1.3, 1.6);
   scene.add(lampLight);
-  // The globe lamp on the bay sill: a second warm pool over the bed in the evening
-  const sillLight = new THREE.PointLight(0xffc27a, 0.0, 2.6, 1.8);
   // the shelf strips' glow, washing down the east wall over the dresser
   const shelfLight = new THREE.PointLight(0xffb46a, 0.0, 2.7, 1.5);
   shelfLight.position.set(1.28, 1.12, 0.16);
   scene.add(shelfLight);
-  sillLight.position.set(-2.1, 0.74, -0.98);
-  scene.add(sillLight);
 
   /* ---------------- Volumetric Sunbeam + Floating Dust Motes ---------------- */
   const beam = (() => {
@@ -2067,9 +1916,9 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
       zoom: 1.85,
     },
     shelf: {
-      label: 'Engineering paper & fx-991CW · Experience',
-      obj: study,
-      focus: [0.86, 0.8, 0.96],
+      label: 'F!rosh handbook · Experience',
+      obj: handbookG,
+      focus: [1.38, 0.95, -0.86],
       az: -62 * DEG,
       elev: 0.62,
       zoom: 2.6,
@@ -2115,7 +1964,7 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
       zoom: 1.36,
     },
     mac: {
-      label: 'MacBook Air · Notes, stack & a game',
+      label: 'MacBook Air · Notes & a game',
       obj: macbook,
       focus: [1.12, 0.9, 1.0],
       az: -54 * DEG,
@@ -2141,13 +1990,9 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     hardhat: PILE_VIEW,
     handbook: PILE_VIEW,
     papers: PILE_VIEW,
-    bottle: PILE_VIEW,
     eightball: SHELF_VIEW,
     switch: SHELF_VIEW,
-    qblock: SHELF_VIEW,
-    calc: { focus: [0.87, 0.8, 1.1], az: -62 * DEG, elev: 0.62, zoom: 2.8 },
     callingcard: { focus: [-2.12, 0.7, -0.08], az: 70 * DEG, elev: 0.4, zoom: 2.8 },
-    pickaxe: { focus: [-1.44, 1.36, 1.42], az: 95 * DEG, elev: 0.36, zoom: 2.4 },
     closet: { focus: [-0.9, 1.12, -1.85], az: 84 * DEG, elev: 0.46, zoom: 1.5 },
     minecraft: { focus: [1.24, 0.95, -0.08], az: -62 * DEG, elev: 0.5, zoom: 2.2 },
     yoshi: { focus: [1.22, 0.95, -0.32], az: -58 * DEG, elev: 0.5, zoom: 2.2 },
@@ -2168,8 +2013,6 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     hardhat: [hardhatG],
     handbook: [handbookG],
     papers: [papersG],
-    bottle: [bottleG],
-    calc: [calcG],
     door: [door, doorBase],
     window: [],
     apple: [appleG],
@@ -2177,15 +2020,12 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     closet: [closet, closetBase],
     minecraft: [mcBlock],
     yoshi: [yoshi],
-    study: [study],
     eightball: [eightBall],
     switch: [nswitch],
-    qblock: [qblock],
     callingcard: [sillCard],
-    pickaxe: [pickaxe],
   };
   // An open panel keeps its object softly lit
-  const OPEN_GLOW = { shelf: 'study', desk: 'monitor', server: 'server', mesh: 'phone', calendar: 'calendar', board: 'board', music: 'music', door: 'door' };
+  const OPEN_GLOW = { shelf: 'handbook', desk: 'monitor', server: 'server', mesh: 'phone', calendar: 'calendar', board: 'board', music: 'music', door: 'door' };
 
   function tagGroup(root, hot, hoverId, tip, priority = 1) {
     root.traverse((o) => {
@@ -2205,46 +2045,40 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
   }
 
   [desk, chair, server, meshLinks.vm].forEach(markCorner);
-  [study, calcG].forEach((g) => g.traverse((o) => { if (o.isMesh) o.userData.corner = false; }));
   tagGroup(desk, null, null, '', 0);
   tagGroup(chair, null, null, '', 0);
-  tagGroup(monitorG, 'desk', 'monitor', 'Monitor · Projects', 2);
-  tagGroup(monitor2G, 'desk', 'monitor', 'Monitor · Projects', 2);
-  tagGroup(kb, 'desk', 'monitor', 'Monitor · Projects', 2);
-  tagGroup(mouse, 'desk', 'monitor', 'Monitor · Projects', 2);
-  tagGroup(macbook, 'mac', 'mac', 'MacBook Air · Notes, stack & a game', 3);
-  tagGroup(phone, 'mesh', 'phone', 'iPhone · Tailscale mesh', 3);
-  tagGroup(meshLinks.vm, 'mesh', 'vm', 'Linux VM · Tailscale mesh', 3);
-  tagGroup(server, 'server', 'server', 'PC · RTX 3090 · forwardpass', 2);
+  tagGroup(monitorG, null, null, '', 0);
+  tagGroup(monitor2G, null, null, '', 0);
+  tagGroup(kb, null, null, '', 0);
+  tagGroup(mouse, null, null, '', 0);
+  tagGroup(macbook, 'mac', 'mac', 'MacBook Air · Notes & a game', 3);
+  tagGroup(phone, null, null, '', 0);
+  tagGroup(meshLinks.vm, null, null, '', 0);
+  tagGroup(server, null, null, '', 0);
   // the apple stays its own easter egg, from the room and from inside the corner
   appleG.traverse((o) => { if (o.isMesh) o.userData.corner = false; });
   tagGroup(appleG, 'apple', 'apple', 'Apple · ASCII mode', 3);
 
-  tagGroup(mcBlock, 'board', 'minecraft', 'Minecraft · About me', 3);
+  tagGroup(mcBlock, null, null, '', 0);
   tagGroup(calendar, 'calendar', 'calendar', 'Wall Strip · GitHub', 2);
-  tagGroup(board, 'board', 'board', 'Corkboard · About me', 2);
+  tagGroup(board, null, null, '', 0);
 
-  tagGroup(door, 'door', 'door', 'Door · Contact', 1);
-  tagGroup(doorBase, 'door', 'door', 'Door · Contact', 1);
+  tagGroup(door, null, null, '', 0);
+  tagGroup(doorBase, null, null, '', 0);
   tagGroup(win, 'window', 'window', 'Bay Window · Shift light', 1);
-  tagGroup(bed, 'board', 'bed', 'Bed · About me', 1);
+  tagGroup(bed, null, null, '', 0);
   tagGroup(headphones, 'music', 'music', 'Sony XM4s · Music & Interests', 3);
-  tagGroup(study, 'board', 'study', 'Engineering paper', 3);
-  tagGroup(calcG, 'board', 'calc', 'Casio fx-991CW', 3);
   tagGroup(hardhatG, 'board', 'hardhat', 'F!rosh hardhat', 3);
   tagGroup(handbookG, 'board', 'handbook', 'F!rosh Handbook 2T9', 3);
   tagGroup(papersG, 'board', 'papers', 'Toike Oike & Skule Hunt', 3);
-  tagGroup(bottleG, 'board', 'bottle', 'Skule bottle', 3);
   tagGroup(albums, 'music', 'music', 'Album covers · Music & Interests', 2);
   tagGroup(eightBall, 'board', 'eightball', 'TrackOne 8 ball', 3);
   tagGroup(nswitch, 'board', 'switch', 'Nintendo Switch', 3);
-  tagGroup(qblock, 'board', 'qblock', '? block', 3);
   tagGroup(sillCard, 'board', 'callingcard', 'Calling card · About me', 3);
-  tagGroup(pickaxe, 'board', 'pickaxe', 'Diamond pickaxe · About me', 3);
   tagGroup(yoshi, 'board', 'yoshi', 'Red Yoshi plush · About me', 3);
   tagGroup(sill, 'window', 'window', 'Bay Window · Shift light', 1);
-  tagGroup(closet, 'board', 'closet', 'Closet · About me', 1);
-  tagGroup(closetBase, 'board', 'closet', 'Closet · About me', 1);
+  tagGroup(closet, null, null, '', 0);
+  tagGroup(closetBase, null, null, '', 0);
   // Treetops sit outside the bay glass: never a target, never an occluder
   foliage.group.traverse((o) => { o.userData.noPick = true; });
 
@@ -2266,34 +2100,22 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
   addProxy(appleG, 0.2, 0.2, 0.2, APPLE[0], 0.86, APPLE[2], {
     hot: 'apple', hoverId: 'apple', tip: 'Apple · ASCII mode',
   });
-  addProxy(mcBlock, 0.26, 0.22, 0.3, 1.25, 0.93, -0.08, {
-    hot: 'board', hoverId: 'minecraft', tip: 'Minecraft · About me',
-  });
   addProxy(yoshi, 0.18, 0.24, 0.18, 0, 0.11, 0.0, {
     hot: 'board', hoverId: 'yoshi', tip: 'Red Yoshi plush · About me',
   });
   addProxy(headphones, 0.26, 0.1, 0.26, -1.66, 0.52, -0.26, {
     hot: 'music', hoverId: 'music', tip: 'Sony XM4s · Music & Interests',
   });
-  addProxy(study, 0.24, 0.06, 0.3, 0.84, DESK_Y + 0.02, 0.9, { hot: 'board', hoverId: 'study', tip: 'Engineering paper' });
-  addProxy(calcG, 0.12, 0.05, 0.2, 0.86, DESK_Y + 0.02, 1.12, { hot: 'board', hoverId: 'calc', tip: 'Casio fx-991CW' });
   addProxy(eightBall, 0.1, 0.11, 0.1, 0, 0.05, 0, { hot: 'board', hoverId: 'eightball', tip: 'TrackOne 8 ball' });
   addProxy(nswitch, 0.26, 0.14, 0.08, 0, 0.07, 0, { hot: 'board', hoverId: 'switch', tip: 'Nintendo Switch' });
-  addProxy(qblock, 0.15, 0.15, 0.15, 0, 0.07, 0, { hot: 'board', hoverId: 'qblock', tip: '? block' });
   addProxy(hardhatG, 0.28, 0.15, 0.3, 0, 0.07, 0, { hot: 'board', hoverId: 'hardhat', tip: 'F!rosh hardhat' });
   addProxy(handbookG, 0.2, 0.26, 0.06, 0, 0.12, 0, { hot: 'board', hoverId: 'handbook', tip: 'F!rosh Handbook 2T9' });
   addProxy(papersG, 0.26, 0.05, 0.3, 0, 0.02, 0, { hot: 'board', hoverId: 'papers', tip: 'Toike Oike & Skule Hunt' });
-  addProxy(bottleG, 0.1, 0.26, 0.1, 0, 0.12, 0, { hot: 'board', hoverId: 'bottle', tip: 'Skule bottle' });
-  // the pickaxe is instanced voxels (not raycast): give it a box
-  addProxy(pickaxe, 0.05, 0.34, 0.34, -1.44, 1.36 - CURB + 0.17, 1.42, { hot: 'board', hoverId: 'pickaxe', tip: 'Diamond pickaxe · About me' });
   addProxy(sillCard, 0.06, 0.18, 0.14, -2.13, 0.69 - CURB, -0.08, {
     hot: 'board', hoverId: 'callingcard', tip: 'Calling card · About me',
   });
   addProxy(macbook, 0.34, 0.24, 0.27, 0, 0.1, -0.01, {
-    hot: 'mac', hoverId: 'mac', tip: 'MacBook Air · Notes, stack & a game', corner: true,
-  });
-  addProxy(phone, 0.17, 0.05, 0.1, 0, 0.02, 0, {
-    hot: 'mesh', hoverId: 'phone', tip: 'iPhone · Tailscale mesh', corner: true,
+    hot: 'mac', hoverId: 'mac', tip: 'MacBook Air · Notes & a game',
   });
 
   // Clone standard materials on interactive meshes for smooth warm hover emissive glow
@@ -2319,28 +2141,16 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
 
   /* ---------------- Inspect: the objects you can pick up, built fresh, and the angle that shows them best ---------------- */
   const inspector = createInspector(renderer);
-  const grassBlock = () => {
-    const topMat = M(0xffffff, { map: grassTopTex, roughness: 0.88 });
-    const sideMat = M(0xffffff, { map: grassSideTex, roughness: 0.88 });
-    const dirtMat = M(0x6f4f34, { roughness: 0.92 });
-    return new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), [sideMat, sideMat, topMat, dirtMat, sideMat, sideMat]);
-  };
   const UP = [0.32, 0, 0]; // things that stand up: tipped a little toward you
   const FLAT = [1.05, 0, 0]; // things that lie flat: turned to face you
   const INSPECT_BUILD = {
     hardhat: () => [buildHardhat(), [0.3, 0.6, 0]],
     handbook: () => [buildHandbook(onKeepsakeTex), FLAT],
     papers: () => { const g = new THREE.Group(); g.add(buildToike()); const m = buildHuntMag(); m.position.set(0.05, 0.014, 0.03); m.rotation.y = -0.3; g.add(m); return [g, FLAT]; },
-    bottle: () => [buildSkuleBottle(), UP],
     eightball: () => [buildEightBall(), [0.2, 0, 0]],
     switch: () => [buildSwitch(), FLAT],
-    qblock: () => [buildQuestionBlock(0.15), [0.42, 0.6, 0]],
     callingcard: () => [buildCallingCard(), [0.1, 0, 0]],
-    pickaxe: () => [buildPickaxe(0.021), [0, 0, 0]],
     yoshi: () => [buildYoshi(), UP],
-    minecraft: () => [grassBlock(), [0.42, 0.6, 0]],
-    calc: () => [buildCalculator(), FLAT],
-    study: () => { const g = new THREE.Group(); g.add(buildEngPad()); const p = buildPencil(); p.position.set(-0.02, 0.011, -0.02); p.rotation.y = 0.5; g.add(p); return [g, FLAT]; },
   };
 
   /* ---------------- Occlusion-Correct Raycast Picking ----------------
@@ -2380,12 +2190,9 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     return true;
   }
 
-  // From the room, the whole tech corner is one target; once inside it, its parts are.
   let cornerMode = false;
-  const CORNER = { hot: 'corner', hoverId: 'corner', tip: HOT.corner.label, priority: 2 };
   function targetOf(o) {
     const u = o.userData;
-    if (u.corner && !cornerMode) return CORNER;
     if (!u.hot) return null;
     return { hot: u.hot, hoverId: u.hoverId || u.hot, tip: u.tip || HOT[u.hot]?.label || '', priority: u.priority || 1 };
   }
@@ -2551,7 +2358,6 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
     lampLight.intensity = 0.55 + curLight.lampIntensity * 0.75;
     barGlow.color.setRGB(1.0, 0.95, 0.86).multiplyScalar(0.75 + Math.min(1, curLight.lampIntensity / 4.8) * 0.45);
     pool.material.opacity = 0.16 + Math.min(1, curLight.lampIntensity / 4.8) * 0.34;
-    sillLight.intensity = curLight.lampIntensity * 0.42;
     {
       const k = Math.min(1, curLight.lampIntensity / 4.8);
       // the dresser lamp: a soft glow by day, the room's warm pool after dark
@@ -2561,13 +2367,8 @@ export function createRoomScene(canvas, { reducedMotion = false } = {}) {
       shelfLedMat.color.setRGB(0.23 + 0.77 * k, 0.21 + 0.62 * k, 0.19 + 0.36 * k);
       biasMat.opacity = 0.03 + k * 0.55;
       spillMat.opacity = k * 0.3;
-      // the fairy lights: little cream beads by day, warm points after dark
-      const f = Math.min(1, curLight.lampIntensity / 1.4);
-      fairyMat.color.setRGB(0.95 + 0.6 * f, 0.9 + 0.38 * f, 0.81 + 0.0 * f);
     }
-    globeLamp.userData.bulbMat.color.copy(curLight.bulbColor);
     const candlesLit = curLight.lampIntensity > 1.0;
-    sillFlames.forEach((f) => { f.visible = candlesLit; });
     beam.uniforms.uO.value = curLight.beamOpacity * wallState.west;
     beam.uniforms.uCol.value.copy(curLight.beamColor);
     beam.dm.opacity = curLight.dustOpacity * wallState.west;

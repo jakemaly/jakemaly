@@ -3,18 +3,18 @@
    and the light blue of U of T engineering paper. */
 
 :root {
-  --ground: #efe8dc;
-  --sheet: #f7f3ec;
-  --card: #fbf9f4;
-  --ink: #1a1916;
-  --ink2: #48433c;
-  --ink3: #6c655b;
-  --line: #ddd3c4;
-  --line2: #e9e2d6;
+  --ground: #fbfbfa;
+  --sheet: #fbfbfa;
+  --card: #ffffff;
+  --ink: #141416;
+  --ink2: #4b4c52;
+  --ink3: #77787f;
+  --line: #e3e3e6;
+  --line2: #efeff1;
   /* the accent: sage. ?accent=navy|teal|ochre|plum|ox still previews the others */
-  --ox: #3e5a3b;
-  --ox2: #587a52;
-  --ox-wash: #e4eadf;
+  --ox: #2443d6;
+  --ox2: #4a66e6;
+  --ox-wash: #e8ecfb;
   --sage: #56684b;
   --grid: #cfe0ee;
   --grid2: #b7cfe4;
@@ -489,8 +489,8 @@ body.inside .hero-in { opacity: 0; pointer-events: none; }
 .sys-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
 
 /* the card: his own 3090, on the paper; dark only while the intro prints */
-.plate-gpu { aspect-ratio: 16 / 11; background: #ece4d6; }
-.gpu-layer { position: absolute; inset: 0; display: grid; place-items: center; background: #ece4d6; }
+.plate-gpu { aspect-ratio: 16 / 11; background: #f0f0f2; }
+.gpu-layer { position: absolute; inset: 0; display: grid; place-items: center; background: #f0f0f2; }
 .gpu-card { width: 84% !important; height: auto !important; object-fit: contain; filter: drop-shadow(0 26px 22px rgba(52, 36, 22, 0.26)) drop-shadow(0 4px 5px rgba(52, 36, 22, 0.18)); }
 /* the 3D card (gpu.js): one canvas, the real card or its ASCII, glitching between the two */
 .plate-gpu .gpu-fx { display: none; }
@@ -501,7 +501,7 @@ html.js .plate-gpu:not(.gpu-fallback) .gpu-layer { visibility: hidden; }
 .plate-gpu.gpu-3d .gpu-layer { display: none; }
 .plate-gpu.gpu-3d .gpu-fx { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* the GPU dropped the 3D: the photo again */
-.plate-gpu.gpu-3d.gpu-fallback { background: #ece4d6; }
+.plate-gpu.gpu-3d.gpu-fallback { background: #f0f0f2; }
 .plate-gpu.gpu-3d.gpu-fallback .gpu-layer { display: grid; visibility: visible; }
 .plate-gpu.gpu-3d.gpu-fallback .gpu-fx { display: none; }
 
@@ -1263,3 +1263,123 @@ html.js .plate-chat:not(.play) .chat > * { opacity: 0; transform: translateY(8px
 .about-copy em{font-style:italic}
 .plate.plate-logo{position:relative}
 .plate.plate-logo img{position:absolute;inset:10% 0;margin:auto;width:auto;height:80%}
+
+/* ================= Hierarchy pass ================= */
+.nav-name { font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.pill { border-color: transparent; }
+.stage { background: var(--sheet); }
+/* title card: name, then who, then what now, each a clear step down */
+@media (min-width: 761px) and (min-height: 521px) {
+  .hero-name { font-size: clamp(64px, 8.6vw, 128px); margin-bottom: 28px; }
+  .hero-lede { font-family: var(--f); font-size: clamp(19px, 1.8vw, 24px); font-weight: 500; line-height: 1.45; margin-bottom: 14px; }
+  .hero-lede-2 { font-weight: 400; }
+  .hero-now { font-size: 16px; line-height: 1.55; margin-bottom: 40px; color: var(--ink3); }
+}
+.hero-lede { font-family: var(--f); }
+.sec h2 { font-size: clamp(36px, 4.2vw, 52px); }
+.contact h2 { font-size: clamp(40px, 5vw, 64px); }
+.feat-body h3, .sys-head h3 { font-size: clamp(28px, 2.6vw, 34px); }
+.feat-kind { color: var(--ink); }
+.result { border: 0; padding: 0; }
+.plate { box-shadow: 0 24px 48px -36px rgba(20, 20, 22, 0.35); }
+@media (max-width: 760px) { .nav-name { display: none; } }
+#p-forwardpass { max-width: var(--max); font-family: var(--f); color: var(--ink); }
+#p-forwardpass * { box-sizing: border-box; }
+#p-forwardpass figure, #p-forwardpass dl, #p-forwardpass dd { margin: 0; }
+
+#p-forwardpass .fp-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+#p-forwardpass h3 { margin: 0; font-size: clamp(32px, 3.2vw, 44px); font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+#p-forwardpass .fp-kind { margin: 10px 0 18px; color: var(--ox); font-weight: 500; font-size: 16px; }
+#p-forwardpass .fp-body p:not(.fp-kind):not(.links) { margin: 0 0 16px; color: var(--ink2); max-width: 52ch; }
+#p-forwardpass .fp-body p.fp-stack { color: var(--ink3); font-size: 15px; margin-bottom: 22px; }
+
+#p-forwardpass .fp-gpu { position: relative; aspect-ratio: 997 / 696; }
+#p-forwardpass .fp-gpu img { visibility: hidden; position: absolute; width: 100%; }
+#p-forwardpass .fp-gpu canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+
+
+#p-forwardpass .fp-bench { border-top: 1px solid var(--line); padding-top: 16px; }
+#p-forwardpass figcaption b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+#p-forwardpass figcaption span { display: block; margin-top: 4px; font-size: 15px; color: var(--ink3); }
+#p-forwardpass table { width: 100%; margin-top: 18px; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+#p-forwardpass thead th { padding: 0 0 8px; font-size: 13px; font-weight: 400; color: var(--ink3); text-align: left; border-bottom: 1px solid var(--line); }
+#p-forwardpass thead th:first-child { width: 36%; }
+#p-forwardpass thead th:last-child { width: 17%; text-align: right; }
+#p-forwardpass tbody th, #p-forwardpass tbody td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+#p-forwardpass tbody th { padding-right: 10px; text-align: left; font-weight: 400; }
+#p-forwardpass tbody i { font-style: normal; font-size: 13px; color: var(--ink3); white-space: nowrap; }
+#p-forwardpass tbody td { white-space: nowrap; color: var(--ink2); }
+#p-forwardpass tbody td:last-child { text-align: right; }
+/* the bar's full track is 100%, less the room its label needs */
+#p-forwardpass td span { display: inline-block; vertical-align: middle; height: 10px; margin-right: 8px; width: calc((100% - 62px) * var(--v) / 100); background: var(--ink3); opacity: 0.4; border-radius: 0 3px 3px 0; }
+#p-forwardpass tr.me th, #p-forwardpass tr.me td { color: var(--ox); font-weight: 600; }
+#p-forwardpass tr.me span { background: var(--ox); opacity: 1; height: 14px; }
+#p-forwardpass .fp-note { margin: 14px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink3); max-width: 70ch; }
+
+@media (max-width: 900px) {
+  #p-forwardpass .fp-top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  #p-forwardpass table { font-size: 13.5px; }
+  #p-forwardpass thead th { font-size: 12px; }
+  #p-forwardpass thead th:first-child { width: 40%; }
+  #p-forwardpass thead th:last-child { width: 19%; }
+  #p-forwardpass tbody i { display: block; font-size: 12px; }
+  #p-forwardpass td span { width: calc((100% - 50px) * var(--v) / 100); margin-right: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  }
+
+/* ================= One typeface, one link style, one accent ================= */
+:root { --fm: var(--f); }
+.feat-body h3, .sys-head h3, #p-forwardpass h3 { font-size: clamp(28px, 2.6vw, 34px); }
+#p-forwardpass .fp-kind { color: var(--ink); }
+.plate-screen { background: var(--line2); }
+.plate-screen video, .plate-reel video { width: 100%; height: 100%; object-fit: cover; }
+.plate-screen { aspect-ratio: 16 / 10; }
+.feat-body .links { margin-top: 4px; }
+.index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.thumb-paper-shot { background: #fff; }
+.thumb-paper-shot img { object-fit: contain; }
+.timeline { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin: 24px 0 0; padding: 0 0 8px; list-style: none; overflow-x: auto; }
+.timeline li { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 0 0; border-top: 2px solid var(--line); font-size: 14px; color: var(--ink3); }
+.timeline b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.suggested { margin-top: 72px; padding-top: 32px; border-top: 1px dashed var(--line); }
+.suggested h3 { margin: 0 0 16px; font-size: 18px; }
+@media (max-width: 760px) {
+  .index { grid-template-columns: minmax(0, 1fr); }
+  .timeline { grid-auto-flow: row; }
+  .timeline li { border-top: 0; border-left: 2px solid var(--line); padding: 0 0 16px 14px; }
+}
+.feat-body h3 { margin-bottom: 14px; }
+.index { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .index { grid-template-columns: minmax(0, 1fr); } }
+
+.links .btn { height: 42px; padding: 0 18px; font-size: 15px; text-decoration: none; }
+.links .btn-solid:hover { color: var(--sheet); }
+.links { align-items: center; }
+.index .links .btn { height: 36px; padding: 0 14px; font-size: 14px; }
+.index .links span { font-size: 15px; color: var(--ink3); }
+.chat { aspect-ratio: 16 / 11; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(18px, 3vw, 40px); background: #fff; }
+.chat p { margin: 0; max-width: 85%; font-size: clamp(15px, 1.35vw, 20px); line-height: 1.45; }
+.chat .you { align-self: flex-end; padding: 12px 18px; border-radius: 18px; background: var(--line2); }
+.chat .bot { align-self: flex-start; }
+.chat.play p { opacity: 0; translate: 0 10px; transition: opacity .35s, translate .35s var(--ease); }
+.chat.play p.on { opacity: 1; translate: 0; }
+.flow { display: flex; margin: 0 0 24px; padding: 0; list-style: none; gap: 22px; }
+.flow li { position: relative; flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; line-height: 1.4; color: var(--ink3); }
+.flow b { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.flow li + li::before { content: "→"; position: absolute; left: -18px; top: 50%; translate: 0 -50%; font-size: 14px; }
+#p-forwardpass .fp-bench { margin: 48px 0 0; max-width: 720px; }
+.timeline { margin: 0; }
+@media (max-width: 760px) {
+  .timeline { grid-auto-flow: row; }
+  .timeline li { border-top: 0; border-left: 2px solid var(--line); padding: 0 0 16px 14px; }
+}
+@media (max-width: 520px) {
+  .flow { flex-direction: column; }
+  .flow li + li::before { content: "↓"; left: 50%; top: -20px; translate: -50% 0; }
+  .chat { aspect-ratio: auto; min-height: 340px; }
+}

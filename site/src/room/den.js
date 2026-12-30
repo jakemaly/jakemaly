@@ -241,62 +241,31 @@ export function paintTraining(c, w, h, t) {
   c.textAlign = 'left';
 }
 
-/* ---------------- A Lorenz attractor print: thin lines that glow from blue to yellow ---------------- */
-export function drawLorenz(c, w, h) {
-  c.fillStyle = '#0d0e12';
+/* ---------------- A maths print: a square grid carried through f(z) = z², rendered from the function itself ---------------- */
+export function drawConformal(c, w, h) {
+  c.fillStyle = B1B.bg;
   c.fillRect(0, 0, w, h);
-  let x = 0.1;
-  let y = 0;
-  let z = 0;
-  const sg = 10;
-  const rh = 28;
-  const bt = 8 / 3;
-  const dt = 0.0045;
-  const k = w / 58;
-  const cx = w / 2;
-  const cy = h * 0.74;
-  c.globalCompositeOperation = 'lighter';
-  c.lineWidth = Math.max(1, w / 420);
-  const steps = 16000;
-  const A = new THREE.Color(B1B.blueD);
-  const Bc = new THREE.Color(B1B.blue);
-  const Cc = new THREE.Color(B1B.yellow);
-  const col = new THREE.Color();
-  let px = cx;
-  let py = cy;
-  for (let i = 0; i < steps; i++) {
-    const dx = sg * (y - x);
-    const dy = x * (rh - z) - y;
-    const dz = x * y - bt * z;
-    x += dx * dt;
-    y += dy * dt;
-    z += dz * dt;
-    const sx = cx + x * k;
-    const sy = cy - (z - 4) * k * 0.98;
-    if (i > 200 && i % 2 === 0) {
-      const u = i / steps;
-      if (u < 0.5) col.copy(A).lerp(Bc, u * 2);
-      else col.copy(Bc).lerp(Cc, (u - 0.5) * 2);
-      c.strokeStyle = `rgba(${Math.round(col.r * 255)},${Math.round(col.g * 255)},${Math.round(col.b * 255)},0.42)`;
-      c.beginPath();
-      c.moveTo(px, py);
-      c.lineTo(sx, sy);
-      c.stroke();
-      px = sx;
-      py = sy;
-    } else if (i <= 200) {
-      px = sx;
-      py = sy;
+  const k = w / 4.6;
+  const cx = w * 0.5;
+  const cy = h * 0.56;
+  const line = (at, color) => {
+    c.strokeStyle = color;
+    c.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const [x, y] = at(-1 + i / 60);
+      c[i ? 'lineTo' : 'moveTo'](cx + (x * x - y * y) * k, cy - 2 * x * y * k);
     }
+    c.stroke();
+  };
+  c.lineWidth = Math.max(2, w / 150);
+  for (let n = -5; n <= 5; n++) {
+    line((t) => [n / 5, t], B1B.blue);
+    line((t) => [t, n / 5], B1B.yellow);
   }
-  c.globalCompositeOperation = 'source-over';
-  c.fillStyle = 'rgba(236,233,226,0.78)';
+  c.fillStyle = B1B.white;
   c.textAlign = 'center';
-  c.font = `italic ${Math.round(w * 0.05)}px ${SERIF}`;
-  c.fillText('ẋ = σ(y − x)', w / 2, h * 0.84);
-  c.fillText('ẏ = x(ρ − z) − y', w / 2, h * 0.89);
-  c.fillText('ż = xy − βz', w / 2, h * 0.94);
-  c.textAlign = 'left';
+  c.font = `italic ${Math.round(w * 0.11)}px "Times New Roman", serif`;
+  c.fillText('f(z) = z²', cx, h * 0.12);
 }
 
 /* ---------------- The rug: value noise for the pile and its grey markings ---------------- */
@@ -314,9 +283,8 @@ function vnoise(R, n) {
     return (at(xi, yi) * (1 - u) + at(xi + 1, yi) * u) * (1 - v) + (at(xi, yi + 1) * (1 - u) + at(xi + 1, yi + 1) * u) * v;
   };
 }
-export function makeWhiteRug(w = 1.7, l = 2.45, size = 600) {
-  // A soft white pile rug with faded grey markings: broad washes broken into streaks along
-  // the weave (a distressed print, not stone veins), a thin woven border, tufted grain.
+export function makeWhiteRug(w = 1.7, l = 2.45, size = 960) {
+  // A white pile rug with a faded grey diamond lattice and a double border.
   const R = rng(41);
   const nz = vnoise(R, 64);
   const nz2 = vnoise(rng(7), 64);
@@ -331,28 +299,26 @@ export function makeWhiteRug(w = 1.7, l = 2.45, size = 600) {
     for (let x = 0; x < size; x++) {
       const mx = (x / size) * w; // metres across
       const my = (y / H) * l;    // metres along
-      // broad soft patches of grey
-      const blot = nz(mx * 2.2 + 3, my * 2.2 + 9) * 0.65 + nz(mx * 5.1, my * 5.1) * 0.35;
-      // ...broken into streaks along the weave: stretched hard along the rug's length
-      const streak = nz2(mx * 3.2, my * 46) * 0.6 + nz2(mx * 9 + 5, my * 90) * 0.4;
-      let grey = ss(0.44, 0.66, blot) * ss(0.26, 0.62, streak) * 1.0;
-      // a faint all-over wash so it isn't paper white
-      grey += ss(0.45, 0.9, nz(mx * 1.1 + 20, my * 1.1)) * 0.12;
-      // a thin border band, also worn into streaks
+      // hand-knotted diamond lattice: the yarn wanders a little, and the colour is worn in places
+      const wx = mx + (nz2(mx * 14, my * 14) - 0.5) * 0.035;
+      const wy = my + (nz2(mx * 14 + 31, my * 14 + 17) - 0.5) * 0.035;
       const e = Math.min(mx, my, w - mx, l - my);
-      const band = ss(0.07, 0.078, e) * (1 - ss(0.098, 0.106, e));
-      grey += band * (0.35 + 0.35 * ss(0.25, 0.6, streak));
-      // the bound edge
-      grey += (1 - ss(0.008, 0.02, e)) * 0.22;
-      // tufts: small clumps plus per-fibre speckle
-      const tuft = nz(mx * 160, my * 160) - 0.5;
-      const fib = R() - 0.5;
-      let g = 245 - grey * 84 + tuft * 18 + fib * 12;
-      g = Math.max(150, Math.min(252, g));
+      // distance (0..0.5) to the nearest lattice line, in diamonds 34 cm by 46 cm
+      const near = (v) => Math.abs(v - Math.round(v));
+      const d = Math.min(near(wx / 0.34 + wy / 0.46), near(wx / 0.34 - wy / 0.46));
+      const inside = ss(0.17, 0.19, e);
+      const line = (at, half) => 1 - ss(half, half + 0.006, Math.abs(e - at));
+      let grey = (1 - ss(0.035, 0.065, d)) * inside;
+      grey = Math.max(grey, line(0.08, 0.016), line(0.135, 0.007));
+      grey *= 0.7 + 0.3 * ss(0.3, 0.7, nz(mx * 5, my * 5));
+      // knots: an even grid of small tufts
+      const knot = Math.sin(mx * Math.PI * 160) * Math.sin(my * Math.PI * 160);
+      const tuft = nz(mx * 90, my * 90) - 0.5;
+      const g = 224 - grey * 92 + knot * 4 + tuft * 18 + (R() - 0.5) * 10;
       const i = (y * size + x) * 4;
-      img.data[i] = g + 1;
+      img.data[i] = g;
       img.data[i + 1] = g;
-      img.data[i + 2] = g - 3;
+      img.data[i + 2] = g - 1;
       img.data[i + 3] = 255;
     }
   }

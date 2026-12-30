@@ -12,7 +12,8 @@ rmSync(out, { recursive: true, force: true });
 cpSync(path.join(root, 'public'), out, { recursive: true });
 cpSync(site, out, {
   recursive: true,
-  filter: (from) => from !== path.join(site, 'src') && !from.endsWith('.DS_Store'),
+  // the 3D room stays in site/ but is not published
+  filter: (from) => ![path.join(site, 'src'), path.join(site, 'room.html'), path.join(site, 'media/room')].includes(from) && !from.endsWith('.DS_Store'),
 });
 
 const plugin = {
@@ -43,10 +44,11 @@ const js = (entry, name, outdir) =>
     plugins: [plugin],
   });
 
-await Promise.all([js('src/site.js', 'site', 'dist'), js('src/room/main.js', 'room', 'dist/room')]);
+await js('src/site.js', 'site', 'dist');
 
-for (const [src, dest] of [['src/site.css', 'dist/site.css'], ['src/room/room.css', 'dist/room.css']]) {
-  const { code } = await esbuild.transform(readFileSync(path.join(site, src), 'utf8'), { loader: 'css', minify: true });
+for (const [src, dest] of [['src/site.css', 'dist/site.css']]) {
+  const skin = src === 'src/site.css' ? readFileSync(path.join(site, 'src/skin.css'), 'utf8') : '';
+  const { code } = await esbuild.transform(readFileSync(path.join(site, src), 'utf8') + skin, { loader: 'css', minify: true });
   writeFileSync(path.join(out, dest), code);
 }
 

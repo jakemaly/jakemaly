@@ -4,7 +4,7 @@
 
 const PDF_URL = './resume/JakeMaly.pdf';
 const FILE_NAME = 'Jake-Maly-Resume.pdf';
-const UPDATED = 'Updated Dec 11, 2026';
+const UPDATED = 'Updated Dec 30, 2026';
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
 const WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
 const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;

@@ -1,0 +1,210 @@
+/* v2. The live site, with a few sections rebuilt. */
+/* top of page */
+.board{position:absolute;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));gap:1.1%;z-index:2;pointer-events:auto}
+/* slots hold the grid; pictures are laid into them so their own size can't push it */
+.board > *{position:relative;overflow:hidden;min-width:0;min-height:0;margin:0;border:0;padding:0}
+.board > * > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.board .tile{background:#f4f3f0}
+/* two columns of photos, the right one wider and a step higher */
+.b-garden{grid-area:2 / 1 / 8 / 6}.b-garden > img{object-position:50% 55%}
+.b-woods{grid-area:8 / 1 / 12 / 6}.b-woods > img{object-position:50% 62%}
+.b-face{grid-area:1 / 6 / 8 / 13}.b-face > img{object-position:50% 40%}
+.b-world{grid-area:8 / 6 / 13 / 13}.b-world > img{object-position:100% 50%}
+body.inside .board{display:none}
+
+/* words: middle of the window beside the pictures, or under them on a tall one */
+html[data-top="board"] .hero .hero-in{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:0}
+@media(max-aspect-ratio:1/1){html[data-top="board"] .hero .hero-in{justify-content:flex-end;padding-bottom:40px}}
+html[data-top="plain"] .hero{min-height:64vh;height:64vh}
+
+
+/* photos: one large, two stacked */
+.about .gallery.gallery-3{display:grid;grid-template-columns:1.65fr 1fr;grid-template-rows:230px 230px;grid-template-areas:"a b" "a c";gap:6px}
+.about .gallery-3 .shot{aspect-ratio:auto;margin:0;min-height:0}
+.about .gallery-3 .shot img{width:100%;height:100%;object-fit:cover}
+.shot-a{grid-area:a}.shot-b{grid-area:b}.shot-c{grid-area:c}
+
+/* projects: read down the left, the MacBook keeps up on the right */
+.sheet > #projects > .sec-head{grid-column:1 / -1;grid-row:auto;position:static;margin-bottom:0}
+.sheet > #projects > .feats,.sheet > #projects > .more{grid-column:1 / -1}
+.feats > #p-forwardpass,.sheet > #projects > .more{margin-left:calc(var(--label) + var(--gap));width:auto;max-width:var(--col)}
+.lap-show{display:grid;grid-template-columns:minmax(0,clamp(230px,30vw,340px)) minmax(0,1fr);column-gap:clamp(24px,4vw,48px)}
+.steps{grid-column:1;grid-row:1}
+.step{min-height:82vh;display:flex;flex-direction:column;justify-content:center}
+.step .feat-body{display:block;margin:0;transition:opacity .2s}
+.step:not(.now) .feat-body{opacity:.22}
+.step h3{font-size:34px!important;margin:0 0 18px!important;line-height:1.15!important}
+.step h3 small{font-size:16px;margin-top:8px}
+.step .links{flex-wrap:wrap}
+.lap-col{grid-column:2;grid-row:1}
+.lap{position:sticky;top:calc(var(--nav-h) + 24px);width:100%;max-width:calc((100vh - var(--nav-h) - 40px) * 1.62);margin-inline:auto;perspective:2400px}
+.lid{margin:0 5.5%;background:#0d0d0f;border:2px solid #c9cbce;border-radius:20px 20px 4px 4px;padding:2.1% 1.8% 2.6%;transform-origin:50% 100%;transform:rotateX(-86deg);transition:transform .75s cubic-bezier(.2,.9,.25,1.04)}
+.lap.open .lid{transform:none}
+.screen{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden;border-radius:2px}
+/* each project comes up over the last one, as far as you have scrolled */
+.screen > .pane{position:absolute;inset:0;background:#fff;transform-origin:50% 0;will-change:transform}
+.screen .pix{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0;transform:scale(var(--s,1))}
+.screen .pix > *{display:block;width:640px;height:400px;aspect-ratio:auto;border:0;margin:0}
+.screen video{width:100%;height:100%;object-fit:cover}
+.screen .pix > .app{display:flex;height:400px;padding:26px 30px}
+.screen .app .app-line{font-size:15px;grid-template-columns:48px 1fr}
+.screen .app .app-hi{font-size:31px}
+.screen .app .app-box{font-size:16px;min-height:56px}
+.base{position:relative;height:16px;background:linear-gradient(#eef0f2,#c4c7cb 55%,#94979c);border-radius:2px 2px 12px 12px/2px 2px 16px 16px;box-shadow:0 14px 22px -16px rgba(0,0,0,.55)}
+.base::after{content:"";position:absolute;left:43%;width:14%;top:0;height:6px;background:#aaadb2;border-radius:0 0 8px 8px}
+
+/* more projects: the pictures, plainly */
+.sheet .index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}
+.sheet .index li{display:flex;flex-direction:column;gap:6px;padding:0;border:0}
+.index .pic{display:block;aspect-ratio:3/2;margin-bottom:8px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.index .pic{position:relative}
+.index .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.index .pic.fill img{object-fit:cover}
+.more-h{margin-bottom:14px!important;padding:0!important}
+
+/* experience: where, large; what and when beside it */
+.sheet > .sec > .exp .timeline{display:block}
+.timeline li{display:grid;grid-template-columns:minmax(0,1fr) 180px 76px;column-gap:20px;align-items:baseline;padding:17px 0;border-top:1px solid var(--line)}
+.timeline li::before{content:none}
+.timeline li > span:last-child{grid-column:1;grid-row:1;font-size:26px;letter-spacing:-.02em;line-height:1.2;color:#111}
+.timeline li > b{grid-column:2;grid-row:1;font-weight:400;font-size:14.5px}
+.timeline li > span:first-child{grid-column:3;grid-row:1;text-align:right;color:var(--ink3);font-size:13.5px;white-space:nowrap}
+
+@media(max-width:800px){
+.sheet > #projects > .feats{grid-column:1}
+.feats > #p-forwardpass,.sheet > #projects > .more{margin-left:0;grid-column:1}
+.sheet .index{grid-template-columns:minmax(0,1fr)}
+.timeline li{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;padding:13px 0}
+.timeline li > span:last-child{font-size:20px}
+.timeline li > b{grid-column:1;grid-row:2}
+.timeline li > span:first-child{grid-column:2}
+}
+/* tall windows: the laptop holds the top and the words pass under it */
+@media(max-aspect-ratio:1/1){
+.lap-show{display:block}
+.lap-col{position:sticky;top:var(--nav-h);z-index:3;background:#fff;padding:10px 0}
+.lap{position:static;max-width:min(100%,calc(46vh * 1.62))}
+.lid{margin:0 3%;padding:2% 2% 2.6%;border-radius:12px 12px 3px 3px}
+.base{height:9px}
+.step{min-height:64vh;justify-content:flex-start;padding-top:20px}
+}
+/* short, wide windows: tighter words so a project fits in one look */
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+.step h3{font-size:24px!important;margin-bottom:8px!important}
+.step h3 small{font-size:13px;margin-top:4px}
+.step .feat-body,.step .feat-body li,.step .fp-bench{font-size:12.5px;line-height:1.35}
+.step .fp-bench{margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.lid{transform:none;transition:none}}
+
+/* forwardpass on the screen: the card small, the numbers large */
+.screen .pix > .fp-screen{display:flex;flex-direction:column;padding:26px 30px 24px;justify-content:space-between;background:#fff;color:#111;line-height:1.3}
+.fp-screen p{margin:0;max-width:none}
+.fp-screen .fp-path{font-size:14px;color:#666}
+.fp-top{display:flex;align-items:center;justify-content:center;gap:40px;height:154px}
+.fp-card{position:relative;width:240px;height:154px;flex:none}
+.screen .fp-card .fp-gpu{position:absolute;left:0;top:0;width:400px;height:279px;margin:0;transform-origin:0 0;transform:translateY(0) scale(.55)}
+.screen .fp-gpu img{visibility:hidden;position:absolute;width:100%}
+.screen .fp-gpu canvas{position:absolute;inset:0;width:100%;height:100%}
+.fp-big{display:flex;flex-direction:column}
+.fp-big strong{font-size:68px;font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--ox)}
+.fp-big small{font-size:22px;letter-spacing:0}
+.fp-big span{font-size:15px;color:#555}
+.fp-chart{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid #e2e2e2;padding-top:14px}
+.fp-chart .t{font-size:15px;font-weight:500}
+.fp-chart .key{display:flex;gap:14px;font-size:13px;color:#555}
+.fp-chart .key span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:#c4c4c4}
+.fp-chart .key .us::before{background:var(--ox)}
+.fp-chart .bars{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}
+.fp-chart .g{display:flex;flex-direction:column;align-items:center}
+.fp-chart .pair{display:flex;align-items:flex-end;gap:2px;height:138px;border-bottom:1px solid #999;width:100%;justify-content:center}
+.fp-chart i{position:relative;width:34px;height:calc(var(--v) / 221 * 118px);border-radius:3px 3px 0 0;background:#c4c4c4}
+.fp-chart i.us{background:var(--ox)}
+.fp-chart b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font:500 13px/18px Geist,system-ui,sans-serif;font-style:normal}
+.fp-chart .g > span{font-size:13px;color:#555;margin-top:4px}
+.fp-screen .fp-src{margin-top:auto;font-size:11.5px;color:#777}
+.fp-screen .fp-src a{color:inherit}
+.step .fp-bench{margin:0 0 18px}
+.step .fp-bench table{width:100%;table-layout:fixed}
+.step .fp-bench th{width:46%}
+.step .fp-bench figcaption{margin-bottom:6px}
+.step .fp-bench th{white-space:nowrap}
+@media(max-aspect-ratio:1/1){.step .feat-body{width:100%;max-width:600px;margin-inline:auto}.step{align-items:center}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.step .fp-bench th{width:58%}}
+
+/* one arrival: the hidden room no longer decides when the top of the page shows */
+.board{opacity:0;transition:opacity .6s ease}
+html[data-top="board"]:not(.arrived) .hero .hero-in{opacity:0}
+html.arrived .board{opacity:1}
+body.inside .board{display:none}
+
+/* the button gets its own line; the other links sit under it */
+.step .links{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:22px;row-gap:16px}
+.step .links .btn{grid-column:1 / -1;justify-self:start;white-space:nowrap}
+/* three small projects in a row, their last lines level */
+@media(min-width:900px){.sheet .index{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sheet .index li .links{margin-top:auto;padding-top:6px}
+.sheet .index li .links > *{font-size:15px;line-height:24px;white-space:nowrap}
+.timeline li > span:last-child{text-wrap:balance}
+/* air between the last links and the footer's rule */
+.sheet > .foot{margin-top:112px;padding-top:28px;border:0;background:linear-gradient(var(--line),var(--line)) top center / calc(100% - 2 * var(--pad)) 1px no-repeat}
+/* short and wide: seven scores have to fit under the bar */
+@media(max-height:520px) and (min-aspect-ratio:1/1){html .step .fp-bench tr > *{padding-top:1px;padding-bottom:1px;line-height:17px}html .step figure.fp-bench{margin-bottom:8px}.step .fp-bench figcaption{margin-bottom:2px}.step .feat-body h3{margin-bottom:6px}}
+
+/* nothing dark sits behind the page any more */
+html{background:#fff}
+
+/* ---- current tech stack: your words, every tool in one block, the graph ---- */
+.stack{position:relative;min-width:0}
+@media(min-width:801px){.sheet > #stack > .stack{grid-column:2 / -1}}
+.write{margin:0 0 18px;font-size:15px;line-height:1.6;color:var(--ink2)}
+.keys{display:flex;flex-wrap:wrap;gap:9px 8px}
+.stack .chip{display:flex;align-items:center;gap:6px;width:auto;height:30px;min-width:0;min-height:0;padding:0 9px 0 8px;font-size:12.5px;font-weight:400;white-space:nowrap}
+.chip > svg,.chip > img{width:16px;height:16px;flex:none;color:#141416}
+.chip > img{width:20px;height:20px;margin:0 -2px;border-radius:5px}
+.chip > svg:has(image){width:20px;height:20px;margin:0 -2px}
+.chip small{font-size:11px;color:var(--ink3)}
+/* marks drawn light sit on their own dark square */
+.chip > svg[data-dark]{width:18px;height:18px;padding:2px;border-radius:4px;background:#1d1f24;color:#fff}
+.duo{display:flex;flex-wrap:wrap;align-items:center;gap:28px 64px;margin-top:32px}
+.gh{margin:0;flex:1 1 340px;min-width:0;max-width:448px}
+.gh > svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--f);margin-top:6px}
+.gh svg text{font-size:11px;fill:var(--ink3)}
+.gh figcaption{margin-top:8px;font-size:12px;color:var(--ink3)}
+.gh rect.l0{fill:#eeeef0}.gh rect.l1{fill:#7d9bff}.gh rect.l2{fill:#4570ff}.gh rect.l3{fill:#1746f5}.gh rect.l4{fill:#0a1fa8}
+
+/* the one card every hover and tap opens */
+.pop{position:absolute;z-index:6;width:max-content;max-width:250px;display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px -12px rgba(20,20,30,.28);font-size:13px;line-height:1.4;color:var(--ink3)}
+.pop[hidden]{display:none}
+.pop b{font-size:15px;font-weight:500;color:var(--ink)}
+.pop a{margin-top:6px;color:var(--ox);width:max-content}
+.pop dl{display:grid;grid-template-columns:auto auto;gap:2px 16px;margin:6px 0 0}
+.pop dt{color:var(--ink3)}
+.pop dd{margin:0;color:var(--ink)}
+/* forwardpass, moved in beside the graph: the same drawing, scaled down */
+.fpm{flex:0 1 370px;display:flex;align-items:center;gap:12px;min-width:0}
+.fpm-art{position:relative;flex:none;width:192px;height:134px}
+.fpm .fp-gpu{position:absolute;left:0;top:0;width:240px;aspect-ratio:997 / 696;margin:0;transform-origin:0 0;transform:scale(.8)}
+.fpm .fp-gpu img{visibility:hidden;position:absolute;width:100%}
+.fpm .fp-gpu canvas{position:absolute;inset:0;width:100%;height:100%}
+.fpm > div:last-child{min-width:0}
+html .stack .fpm h3{margin:0;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.3}
+.fpm p{margin:2px 0 0;font-size:12px;line-height:1.4;color:var(--ink3)}
+.fpm p b{font-weight:500;color:var(--ox)}
+.fpm a{display:inline-block;margin-top:5px;font-size:12.5px;color:var(--ox)}
+@media(max-width:600px){.fpm-art{width:156px;height:109px}.fpm .fp-gpu{transform:scale(.65)}}
+/* whose tutor it is, at the head of its screen */
+.app .app-tmi{flex:none;align-self:flex-start;width:72px;height:72px;margin:-14px 0 4px -18px}
+/* DeepSWE comparison under the graph and card */
+.bench{flex:1 1 100%;max-width:520px;margin:0}
+.bench figcaption{margin-bottom:8px;font-size:13px;font-weight:500}
+.bench table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--ink3)}
+.bench th{width:132px;padding:0 10px 0 0;font-weight:400;text-align:left;white-space:nowrap}
+.bench td{padding:0;white-space:nowrap}
+.bench td i{display:inline-block;width:calc((100% - 48px) * var(--v) / 80);height:8px;margin-right:6px;border-radius:0 3px 3px 0;background:#c6c8cc}
+.bench tr.me{color:var(--ox);font-weight:500}
+.bench tr.me th{font-weight:500}
+.bench tr.me i{background:var(--ox)}
+.bench p{margin:8px 0 0;font-size:11.5px;color:var(--ink3)}
+.bench a{color:inherit}
+.tmi{color:inherit;text-decoration:underline;text-underline-offset:3px}

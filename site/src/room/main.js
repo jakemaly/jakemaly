@@ -33,16 +33,11 @@ const HELD = {
   hardhat: ['Hardhat', 'F!rosh · U of T Engineering'],
   handbook: ['F!rosh Handbook', '2T9'],
   papers: ['The Toike Oike', 'and the Skule Hunt magazine'],
-  bottle: ['Skule bottle', 'F!rosh'],
   eightball: ['8 ball', 'TrackOne'],
   switch: ['Nintendo Switch', 'Neon Joy-Con'],
-  qblock: ['? block', ''],
   callingcard: ['Calling card', 'Persona 5'],
-  pickaxe: ['Diamond pickaxe', 'Minecraft'],
   yoshi: ['Red Yoshi', ''],
-  minecraft: ['Grass block', 'Minecraft'],
-  calc: ['Casio fx-991CW', ''],
-  study: ['Engineering paper', ''],
+  minecraft: ['Creeper', 'Minecraft'],
 };
 const heldCaption = (id) => HELD[id] || null;
 let embedMode = EMBED ? 'preview' : 'inside';
@@ -339,14 +334,11 @@ let macTimer = null;
 function openMac(immediate = false) {
   if (phase !== 'live') finishIntroNow();
   clearHover();
-  setCorner(true);
   if (ui.getCurrent()) ui.closePanel();
   let origin = null;
   if (room) {
-    room.focusKey('mac', immediate);
     const f = room.HOT.mac.focus;
     origin = room.getScreenPos(f[0], f[1], f[2]);
-    ui.syncView(null);
   }
   forceAsciiDirty = true;
   sceneDirty = true;
@@ -469,7 +461,6 @@ function handleSelect(key, asTour = false, hoverId = null) {
     if (hoverId && NOTES[hoverId]) {
       if (phase !== 'live') finishIntroNow();
       if (ui.getCurrent()) ui.closePanel();
-      if (room) room.focusKey(key, false, hoverId);
       showNote(hoverId);
       forceAsciiDirty = true;
       sceneDirty = true;
@@ -482,10 +473,6 @@ function handleSelect(key, asTour = false, hoverId = null) {
     }
   }
   hideNote();
-  if (key === 'corner') {
-    enterCorner();
-    return;
-  }
   if (key === 'mac') {
     openMac();
     return;
@@ -501,18 +488,7 @@ function handleSelect(key, asTour = false, hoverId = null) {
   }
   if (room && !room.HOT[key]) return;
   if (phase !== 'live') finishIntroNow();
-  setCorner(CORNER_KEYS.has(key));
-  if (key === 'stack') {
-    openStack(hoverId, asTour);
-    forceAsciiDirty = true;
-    sceneDirty = true;
-    return;
-  }
   ui.openPanel(key, asTour);
-  if (room) {
-    room.focusKey(key, false, hoverId);
-    ui.syncView(null);
-  }
   forceAsciiDirty = true;
   sceneDirty = true;
 }
@@ -1094,17 +1070,8 @@ if (params.get('view') === 'ascii') {
 const initOpen = params.get('open');
 if (initOpen === 'mac') {
   openMac(true);
-} else if (initOpen === 'corner') {
-  enterCorner(true);
-} else if (initOpen && initOpen.startsWith('stack')) {
-  // ?open=stack, ?open=stack:sec:models, ?open=stack:tile:claude
-  setCorner(true);
-  openStack(initOpen.includes(':') ? initOpen.slice(6) : null, false, true);
 } else if (initOpen && (!room || room.HOT[initOpen])) {
   open(initOpen, false);
-  if (room) {
-    room.focusKey(initOpen, true);
-  }
 }
 
 /* ---------------- Quality governor: a weak machine gets fewer pixels, not a slideshow ----------------
@@ -1331,9 +1298,7 @@ function tick(now) {
     const fs = s < 0.22 ? 18 : s < 0.46 ? 12 : 9;
     ascii.render(glCanvas, {
       fontSize: fs,
-      bg: '#121316',
-      fillBg: true,
-      invert: isShudder,
+      ink: true,
       fade: Math.min(1, 0.55 + s * 2.2),
       shudder: isShudder ? 1.0 : 0,
       seed: isShudder ? 90210 : 1,
@@ -1351,7 +1316,7 @@ function tick(now) {
     }
 
     if (!ascii.lastFrame || frozenT !== null) {
-      ascii.render(glCanvas, { fontSize: 9, bg: '#121316', fillBg: true });
+      ascii.render(glCanvas, { fontSize: 9, ink: true });
     }
     fxCanvas.style.opacity = '1';
   } else {
@@ -1413,6 +1378,38 @@ function updateTags(settled) {
   tagsEl.classList.toggle('on', settled && tags.length > 0);
 }
 
+function resetRoom() {
+  clearTimeout(macTimer);
+  putBack();
+  hideNote();
+  if (mac.isOpen()) mac.close();
+  mac.el.hidden = true;
+  if (ui.getCurrent()) ui.closePanel();
+  ui.closeTune();
+  if (asciiOn) setAscii(false);
+  if (corner) setCorner(false);
+  keysHeld.clear();
+  activePointers.clear();
+  dragId = null;
+  isDragging = false;
+  velAz = velElev = 0;
+  glCanvas.classList.remove('grabbing');
+  clearHover();
+  if (!room) return;
+  room.goHome(true);
+  swayBase = previewHome = room.goal.az;
+  room.parGoal.set(0, 0);
+  // the page pauses the loop as soon as it scrolls, so draw the clean room now
+  if (phase === 'live') {
+    outlineAmt = 0;
+    room.setOutline(0);
+    room.stepLighting(0.05, 1);
+    room.placeCamera(false);
+    room.animate(performance.now() / 1000, 0.05, null, null);
+    room.render();
+  }
+}
+
 function setEmbedMode(mode) {
   if (!EMBED || (mode !== 'preview' && mode !== 'inside')) return;
   embedMode = mode;
@@ -1422,17 +1419,7 @@ function setEmbedMode(mode) {
     if (mode === 'inside' && room.getActiveView() === 'overview') room.setView('overview');
   }
   if (mode === 'preview') {
-    putBack();
-    hideNote();
-    if (mac.isOpen()) mac.close();
-    if (ui.getCurrent()) ui.closePanel();
-    if (corner) setCorner(false);
-    clearHover();
-    if (room) {
-      room.goHome();
-      swayBase = previewHome = room.goal.az;
-      room.parGoal.set(0, 0);
-    }
+    resetRoom();
   } else {
     if (phase !== 'live' && frozenT === null) finishIntroNow();
     if (room) {
@@ -1461,8 +1448,7 @@ if (EMBED) {
     else if (m.type === 'skip' && phase !== 'live') finishIntroNow();
     else if (m.type === 'ping' && booted) post({ type: 'hello', webgl: webglOk, time: getCurrentTime() });
     else if (m.type === 'open' && embedMode === 'inside') {
-      if (m.key === 'corner') enterCorner();
-      else handleSelect(m.key);
+      handleSelect(m.key);
     }
     else if (m.type === 'frame' && room) {
       room.setFrame(m.rect);

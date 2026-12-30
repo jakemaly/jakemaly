@@ -1,5 +1,5 @@
 :root {
-  --bg: #efe8dc;
+  --bg: #fff;
   --ink: #191816;
   --ink2: #46423c;
   --ink3: #716b62;
@@ -31,7 +31,7 @@ body[data-font="mono"] {
 }
 
 body[data-time="day"] {
-  --bg: #efe8dc;
+  --bg: #fff;
   --ink: #191816;
   --ink2: #46423c;
   --ink3: #716b62;
@@ -68,7 +68,7 @@ html, body {
   margin: 0;
   height: 100%;
   overflow: hidden;
-  background: #121316;
+  background: #fff;
   color: var(--ink);
   font: 400 16px/1.55 var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -2124,7 +2124,8 @@ body.embed.preview .panel,
 body.embed.preview .corner-hud,
 body.embed.preview .corner-wash,
 body.embed.preview .tags,
-body.embed.preview .room-note { display: none !important; }
+body.embed.preview .room-note,
+body.embed.preview .held { display: none !important; }
 /* in the hero a vertical swipe still scrolls the page; a sideways drag turns the room */
 body.embed.preview #gl { touch-action: pan-y; }
 /* the page draws its own Back button top-left, so the orbit bar sits clear of it */
@@ -2173,9 +2174,8 @@ body.embed .orbit-bar { top: auto; bottom: 22px; }
   touch-action: none;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
 }
-.held.on { opacity: 1; pointer-events: auto; }
+.held.on { opacity: 1; pointer-events: auto; transition: opacity 0.25s ease; }
 .held:active { cursor: grabbing; }
 .held-cap {
   position: absolute;
@@ -2221,3 +2221,6 @@ body.holding .top, body.holding .glance, body.holding .orbit-bar, body.holding #
   pointer-events: none !important;
   transition: opacity 0.2s ease;
 }
+
+/* back in the hero: a cut, so dark ASCII or a panel never fades over the page */
+body.embed.preview, body.embed.preview #gl, body.embed.preview #fx { transition: none !important; }

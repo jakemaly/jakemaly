@@ -1,8 +1,7 @@
 // jakemaly.me v12: live optimized 3D room + interactive zero-WebGL project demos.
 import './ext.js';
-import { mountSocraticChat } from './demos/socratic-chat.js';
-import { mountMementosGraph } from './demos/mementos-graph.js';
-import { mountBench } from './demos/forwardpass-bench.js';
+import { click } from './keys.js';
+import { mountForwardpass } from './forwardpass.js';
 
 let resumeMod = null;
 const loadResume = () => import('./resume-viewer.js').then((m) => (resumeMod = m));
@@ -16,11 +15,12 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const html = document.documentElement;
 
-const stage = $('#stage');
-const frame = $('#room');
+// The 3D room is no longer on the page; detached stand-ins keep the calls below harmless.
+const stage = document.createElement('div');
+const frame = document.createElement('div');
 const nav = $('#nav');
 const sheet = $('#sheet');
-const chrome = $('#room-chrome');
+const chrome = document.createElement('div');
 
 /* ================= Room bridge ================= */
 const skipIntro = q.has('skip') || RM;
@@ -30,11 +30,6 @@ let inside = false;
 
 function toRoom(msg) {
   if (frame.contentWindow) frame.contentWindow.postMessage({ src: 'page', ...msg }, '*');
-}
-
-{
-  const want = `./room.html?embed&time=${html.dataset.time}${q.has('skip') ? '&skip' : ''}`;
-  if (frame.getAttribute('src') !== want) frame.src = want;
 }
 
 let revealed = false;
@@ -110,6 +105,8 @@ function exitRoom(section = null, fromPop = false) {
     return;
   }
   inside = false;
+  document.body.classList.add('cut');
+  setTimeout(() => document.body.classList.remove('cut'), 100);
   toRoom({ type: 'mode', mode: 'preview' });
   chrome.hidden = true;
   frame.tabIndex = -1;
@@ -124,15 +121,9 @@ function exitRoom(section = null, fromPop = false) {
 function goTo(id) {
   const el = document.getElementById(id);
   if (!el) return;
-  el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  el.scrollIntoView({ behavior: 'instant', block: 'start' }); // a key press lands, it doesn't drift
 }
 
-$$('[data-enter-room]').forEach((b) => b.addEventListener('click', () => enterRoom(b.dataset.enterRoom || null)));
-$('#room-back').addEventListener('click', () => exitRoom());
-addEventListener('popstate', () => {
-  if (inside && location.hash !== '#room') exitRoom(null, true);
-  else if (!inside && location.hash === '#room') enterRoom();
-});
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && inside && !resumeOpen()) exitRoom();
 });
@@ -149,6 +140,17 @@ function inkRect(el) {
   const b = r.getBoundingClientRect();
   return b.width ? b : el.getBoundingClientRect();
 }
+// where the words end: the tagline's block spans are as wide as the column, not as their text
+function wordsRight(el) {
+  const r = document.createRange();
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let right = 0;
+  while (walk.nextNode()) {
+    r.selectNodeContents(walk.currentNode);
+    for (const c of r.getClientRects()) right = Math.max(right, c.right);
+  }
+  return right;
+}
 let lastFrame = '';
 function frameRoom() {
   const w = innerWidth;
@@ -160,7 +162,11 @@ function frameRoom() {
     document.body.classList.remove('hero-stack');
     const textRight = Math.max(...kids().map((el) => inkRect(el).right));
     const colRight = heroIn.getBoundingClientRect().right - pad * 0.5;
-    return { left: textRight + 36, right: Math.min(w - 12, colRight), top: navH + 16, bottom: h - 24 };
+    const left = textRight + 36;
+    const right = Math.min(w - 12, colRight);
+    // slide toward the words, a quarter of its own width at most, without changing the room's size
+    const slide = Math.max(0, Math.min((right - left) * 0.26, left - Math.max(...kids().map(wordsRight)) - 64));
+    return { left: left - slide, right: right - slide, top: navH + 16, bottom: h - 24 };
   };
   const above = () => {
     document.body.classList.add('hero-stack');
@@ -209,7 +215,7 @@ function holdForScroll() {
 }
 
 const navLinks = $$('.nav-links a');
-const sections = ['projects', 'experience', 'about', 'contact'].map((id) => document.getElementById(id));
+const sections = ['about', 'projects', 'experience', 'contact'].map((id) => document.getElementById(id));
 let activeId = null;
 
 let ticking = false;
@@ -238,61 +244,81 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const id = a.getAttribute('href').slice(1);
   if (!id) return;
   e.preventDefault();
-  if (id === 'top') scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  if (a.hasAttribute('data-contact')) return;
+  if (id === 'top') scrollTo({ top: 0, behavior: 'instant' });
   else goTo(id);
 }));
 
-/* ================= Project plate tabs (socratic / mementos) ================= */
-$$('.plate-tabs').forEach((bar) => {
-  const tabs = $$('[role="tab"]', bar);
-  tabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tabs.forEach((t) => {
-        const on = t === btn;
-        t.setAttribute('aria-selected', String(on));
-        const panel = document.getElementById(t.dataset.tab);
-        if (panel) panel.hidden = !on;
-      });
-    });
-  });
+/* ================= Project videos play while on screen ================= */
+if (!RM) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {});
+    else e.target.pause();
+  }), { threshold: 0.25 });
+  $$('[data-reel]').forEach((v) => io.observe(v));
+}
+
+const fp = $('#p-forwardpass');
+if (fp) mountForwardpass(fp);
+
+/* ================= Tutor: the app's front page plays one session ================= */
+const app = $('.app');
+if (app && !RM) {
+  const hi = $('.app-hi', app), box = $('.app-in', app), send = $('.app-send', app);
+  const lines = $$('.app-line', app);
+  const texts = lines.map((l) => l.lastElementChild.textContent);
+  const hint = box.textContent;
+  let seen = false;
+  const wait = async (ms) => {
+    await new Promise((r) => setTimeout(r, ms));
+    while (!seen) await new Promise((r) => setTimeout(r, 300)); // hold while off screen
+  };
+  const rest = () => { box.textContent = hint; box.className = 'app-in empty'; };
+  const play = async () => {
+    for (;;) {
+      lines.forEach((l) => { l.hidden = true; });
+      hi.hidden = false;
+      rest();
+      await wait(900);
+      for (let i = 0; i < lines.length; i++) {
+        const out = lines[i].lastElementChild;
+        if (lines[i].classList.contains('bot')) { // the reply streams in, word by word
+          out.textContent = '';
+          lines[i].hidden = false;
+          for (const w of texts[i].split(' ')) { out.textContent += `${w} `; await wait(55); }
+          await wait(1800); // long enough to try the question yourself
+        } else { // the student types it into the box and presses send
+          box.className = 'app-in typing';
+          box.textContent = '';
+          for (const ch of texts[i]) { box.textContent += ch; await wait(24); }
+          await wait(250);
+          send.classList.add('down');
+          await wait(110);
+          send.classList.remove('down');
+          hi.hidden = true;
+          lines[i].hidden = false;
+          rest();
+          await wait(450);
+        }
+      }
+      await wait(6000);
+    }
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.4 }).observe(app);
+  play();
+}
+
+/* ================= Keys: the buttons that show a letter answer to it ================= */
+addEventListener('keydown', (e) => {
+  if (inside || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]') || $('dialog[open]') || resumeOpen()) return;
+  const k = e.key.toLowerCase();
+  const b = /^[a-z]$/.test(k) && $(`[data-key="${k}"]`);
+  if (!b) return;
+  e.preventDefault();
+  b.classList.add('down');
+  click();
+  setTimeout(() => { b.classList.remove('down'); click(0.45); b.click(); }, 90);
 });
-
-/* ================= acacia: gameplay reel, plays while on screen ================= */
-{
-  const v = $('[data-reel]');
-  if (v && !RM) new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) v.play().catch(() => {});
-    else v.pause();
-  }, { threshold: 0.25 }).observe(v);
-}
-
-/* ================= socratic, mementos, forwardpass ================= */
-const socEl = $('[data-socratic]');
-if (socEl) mountSocraticChat(socEl, { reducedMotion: RM });
-
-const memCv = $('#mementos-cv');
-if (memCv) mountMementosGraph(memCv, { reducedMotion: RM });
-
-const fpBench = $('#fp-bench');
-if (fpBench) mountBench(fpBench);
-
-{
-  const stackEl = $('#sys-stack');
-  if (stackEl) {
-    const sio = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      sio.disconnect();
-      import('./room/stack-data.js').then(({ findItem, logoTile }) => {
-        stackEl.innerHTML = stackEl.dataset.groups.split('|').map((g) => {
-          const [label, ids] = g.split(':');
-          const items = ids.split(',').map(findItem).filter(Boolean);
-          return `<div><h4>${label}</h4><ul>${items.map((it) => `<li>${logoTile(it, 26)}${it.name}</li>`).join('')}</ul></div>`;
-        }).join('');
-      }).catch(() => {});
-    }, { rootMargin: '400px 0px' });
-    sio.observe(stackEl);
-  }
-}
 
 window.__site = {
   enterRoom,

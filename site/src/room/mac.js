@@ -512,7 +512,7 @@ ${fastfetch()}
         <span class="mac-label" aria-hidden="true">MacBook Air</span>
       </div>
       <div class="mac-base" aria-hidden="true"><i></i></div>
-      <button type="button" class="mac-exit">← back to the tech corner <kbd>esc</kbd></button>
+      <button type="button" class="mac-exit">← back to the room <kbd>esc</kbd></button>
     </div>`;
   document.body.appendChild(stage);
 

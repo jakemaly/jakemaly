@@ -202,7 +202,7 @@ function renderProjectCard(p, { compact = false } = {}) {
   const title = isForwardpass ? 'forwardpass · Seppia' : (enriched?.title || p.title);
   const kind = enriched?.kind || p.kind;
   const text = isForwardpass
-    ? 'Bedroom RTX 3090 local inference server running Seppia + Qwen4 (and Qwen3.8-27B MTP Q4_K_M) via llama.cpp for low-latency agent loops.'
+    ? 'Bedroom RTX 3090 running Muse Glimmer 1.5 30B on my patched Seppia engine for my coding agents.'
     : (enriched ? enriched.summary : p.text);
   const detailHtml = !compact && enriched?.detail
     ? `<p class="proj-detail">${esc(enriched.detail)}</p>`
@@ -541,9 +541,7 @@ export function createUI(callbacks) {
   if ('inert' in panel) panel.inert = true;
 
   const ROOM_LINKS = [
-    ['corner', 'tech corner'],
     ['desk', 'projects'],
-    ['stack', 'stack'],
     ['shelf', 'experience'],
     ['calendar', 'github'],
     ['board', 'about'],

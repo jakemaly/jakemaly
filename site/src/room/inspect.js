@@ -109,9 +109,15 @@ export function createInspector(renderer) {
       target = 1;
       onDone = null;
     },
+    // putting something back is instant: it never hangs over the room on the way out
     close(done) {
       target = 0;
-      onDone = done || null;
+      open = 0;
+      if (obj) { tilt.clear(); dispose(obj); obj = null; }
+      veilU.uA.value = 0;
+      shadow.material.opacity = 0;
+      onDone = null;
+      if (done) done();
     },
     drag(dx, dy) {
       dragging = true;
