@@ -210,12 +210,22 @@ html .stack .fpm h3{margin:0;font-size:15px;font-weight:500;letter-spacing:0;lin
 .tmi{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .cdlg-hint{display:inline-block;margin-top:2px;font-size:14px;font-weight:500;color:var(--ox)}
 /* wide screens: the tabs sit under the heading in the left column, a few to a row */
-@media(min-width:1180px){
+/* tech stack tabs live under the heading, in the left column */
+@media(min-width:900px){
+  /* a wider left column, so two tabs fit and stay well clear of the text */
+  .sheet{--label:256px}
   .sheet > #stack > .sec-head{position:static}
-  #stack .keys{position:absolute;top:42px;right:calc(100% + 18px);width:calc(var(--label) + var(--gap) - 18px);gap:7px 5px}
+  #stack .keys{position:absolute;top:42px;right:calc(100% + 56px);width:calc(var(--label) + var(--gap) - 56px);gap:7px 5px}
   #stack .keys .chip{flex:1 0 auto;justify-content:center;gap:4px;height:26px;padding:0 5px;font-size:11px}
   #stack .keys .chip > svg,#stack .keys .chip > img{width:13px;height:13px;margin:0;border-radius:3px}
   #stack .keys .chip > svg[data-dark]{width:14px;height:14px;padding:1.5px}
   #stack .keys .chip small{font-size:9.5px}
   #stack .keys .chip:nth-child(n+17){flex:1 0 calc(50% - 3px)}
+}
+@media(min-width:900px) and (max-width:1279px){.sheet{--margin:40px}}
+/* the GPU and its numbers sit beside the DeepSWE ranking */
+@media(min-width:900px){
+  .duo > .fpm{flex:0 0 192px;flex-direction:column;align-items:flex-start;gap:8px}
+  .duo{column-gap:28px}
+  .duo > .bench{flex:1 1 220px;min-width:0}
 }
