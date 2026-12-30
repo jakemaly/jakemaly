@@ -214,7 +214,7 @@ h3 small { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 400;
   .nav-name { display: inline; }
   .nav-links { display: flex; margin-left: 14px; }
   .nav-links a { display: none; }
-  .nav-links a[href="./resume.html"] { display: inline; }
+  .nav-links a[data-contact] { display: inline; }
 }
 .cv-cta { white-space: nowrap; font-size: 14px; }
 

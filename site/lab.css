@@ -208,3 +208,4 @@ html .stack .fpm h3{margin:0;font-size:15px;font-weight:500;letter-spacing:0;lin
 .bench p{margin:8px 0 0;font-size:11.5px;color:var(--ink3)}
 .bench a{color:inherit}
 .tmi{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.cdlg-hint{display:inline-block;margin-top:2px;font-size:14px;font-weight:500;color:var(--ox)}
