@@ -1,5 +1,6 @@
 // Assembles dist/: static pages from site/ and public/, plus esbuild bundles of the JS and CSS.
-import { cpSync, rmSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { cpSync, rmSync, readFileSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import * as esbuild from 'esbuild';
 
@@ -55,4 +56,14 @@ for (const [src, dest] of [['src/site.css', 'dist/site.css']]) {
 // résumé page
 for (const f of ['resume-viewer.js', 'ext.js']) copyFileSync(path.join(site, 'src', f), path.join(out, f));
 copyFileSync(path.join(out, 'dist/site.css'), path.join(out, 'site.css'));
+// every write-up gets the same header, and a stylesheet URL that changes when the styles do
+const header = readFileSync(path.join(root, 'lib/writing-header.html'), 'utf8').trim();
+const stamp = createHash('sha1').update(readFileSync(path.join(out, 'writing/writing.css'))).digest('hex').slice(0, 8);
+for (const f of readdirSync(path.join(out, 'writing')).filter((name) => name.endsWith('.html'))) {
+  const file = path.join(out, 'writing', f);
+  const page = readFileSync(file, 'utf8');
+  if (!page.includes('<header class="top"')) throw new Error(`writing/${f} needs <header class="top"></header>`);
+  writeFileSync(file, page.replace(/<header class="top">[\s\S]*?<\/header>/, () => header).replace(/writing\.css(\?v=\w+)?/, `writing.css?v=${stamp}`));
+}
+
 console.log('built dist/');
