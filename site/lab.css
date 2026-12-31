@@ -227,4 +227,6 @@ html .stack .fpm h3{margin:0;font-size:15px;font-weight:500;letter-spacing:0;lin
   .stack > .bench{grid-column:2;grid-row:3;display:flex;flex-direction:column;margin-top:56px}
   .stack > .bench table{flex:1}
 }
-@media(min-width:900px) and (max-width:1279px){.sheet{--margin:40px}}
+/* 801 to 900px: the résumé card still has the narrow margin column, so keep it stacked */
+@media(min-width:801px) and (max-width:900px){.cv-link{grid-template-columns:minmax(0,1fr)}.cv-page{grid-row:auto}}
+.sheet .index li .links > .still{white-space:normal}
