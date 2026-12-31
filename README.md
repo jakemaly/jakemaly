@@ -1,6 +1,6 @@
 # hi :)
 
-i'm jake, a student & researcher @ u of t
+i'm jake, a student, researcher, and gpu enthusiast @ u of t
 
 check out what i've built!
 
